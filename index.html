@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Motolavado Stiven — Lavado y Detailing de Motos</title>
+<meta name="description" content="Motolavado Stiven: estudio de lavado y detailing de motocicletas. Espuma activa, descontaminación, cerámicos y protección. Agenda en 2 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/jpeg" href="assets/img/logo-stiven.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#home" class="logo" aria-label="Motolavado Stiven — Inicio">
+      <span class="logo__mark logo__mark--photo" aria-hidden="true">
+        <img src="assets/img/logo-stiven.jpg" alt="">
+      </span>
+      <span class="logo__text">STIVEN<span class="logo__sub">MOTOLAVADO</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Por qué nosotros</a>
+      <a href="#transformaciones">Transformaciones</a>
+      <a href="#proceso">El proceso</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#galeria">Galería</a>
+      <a href="#reserva" class="btn btn--sm btn--light">Agendar lavado <span class="arrow">→</span></a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuOverlay">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== MENU OVERLAY ===================== -->
+<div class="menu-overlay" id="menuOverlay">
+  <nav class="menu-overlay__nav" aria-label="Menú móvil">
+    <a href="#home" data-link>Inicio</a>
+    <a href="#servicios" data-link>Menú de servicios</a>
+    <a href="#nosotros" data-link>Por qué nosotros</a>
+    <a href="#transformaciones" data-link>Transformaciones</a>
+    <a href="#proceso" data-link>El proceso</a>
+    <a href="#faq" data-link>Preguntas frecuentes</a>
+    <a href="#galeria" data-link>Galería</a>
+    <a href="#reserva" data-link>Reserva</a>
+  </nav>
+  <div class="menu-overlay__footer">
+    <a href="#reserva" class="btn btn--light btn--lg" data-link>Agendar lavado <span class="arrow">→</span></a>
+    <p>Martes a Domingo · 8:00 – 19:00<br>Tel. 322 200 6431</p>
+  </div>
+</div>
+
+<main id="home">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero__bg">
+      <img src="assets/img/real-mt09-duo.jpg" alt="Motocicletas reales atendidas en Motolavado Stiven" loading="eager">
+      <div class="hero__scrim"></div>
+    </div>
+
+    <div class="hero__content">
+      <span class="eyebrow eyebrow--light">01 Moto Detailing Studio</span>
+      <h1 class="hero__title">Cada motocicleta merece <span class="accent">un acabado perfecto.</span></h1>
+      <p class="hero__subtitle">Espuma activa, descontaminación de cadena y ceras híbridas. Lavado y detallado profesional para motos urbanas, sport, touring y enduro.</p>
+      <div class="hero__actions">
+        <a href="#reserva" class="btn btn--light btn--lg">Agendar lavado <span class="arrow">→</span></a>
+        <a href="#servicios" class="btn btn--outline-dark btn--lg">Explorar servicios <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <a href="#servicios" class="floating-card" aria-label="Ver el servicio más reservado">
+      <img src="assets/img/real-bmw-front.jpg" alt="BMW S1000RR atendida en Motolavado Stiven" loading="lazy">
+      <div class="floating-card__text">
+        <span class="floating-card__label">Lo más reservado esta semana</span>
+        <strong>Full Detailing + Protección Cerámica</strong>
+      </div>
+      <span class="floating-card__arrow">↗</span>
+    </a>
+  </section>
+
+  <!-- ===================== MANIFIESTO (scroll reveal) ===================== -->
+  <section class="manifesto">
+    <p class="manifesto__text" id="manifestoText">
+      Espuma activa, descontaminación de cadena, ceras híbridas y cuidado extremo. Un estudio, un estándar, cada motocicleta tratada con precisión.
+    </p>
+  </section>
+
+  <!-- ===================== CARRUSEL SERVICIOS DESTACADOS ===================== -->
+  <section class="featured-carousel">
+    <div class="section-head section-head--pad">
+      <span class="eyebrow">Servicios destacados</span>
+      <h2>Lo que más agendan nuestros clientes</h2>
+    </div>
+    <div class="carousel" id="carousel">
+      <div class="carousel__track" id="carouselTrack">
+        <article class="carousel__card">
+          <img src="assets/img/real-bmw-front.jpg" alt="BMW S1000RR tras lavado sencillo" loading="lazy">
+          <div class="carousel__overlay">
+            <span class="carousel__num">01</span>
+            <h3>Lavado Sencillo</h3>
+            <p>Lavada a presión, jabón pH neutro y pulida. $15.</p>
+          </div>
+        </article>
+        <article class="carousel__card">
+          <img src="assets/img/real-bmw-side.jpg" alt="BMW S1000RR con lavado básico" loading="lazy">
+          <div class="carousel__overlay">
+            <span class="carousel__num">02</span>
+            <h3>Lavado Básico</h3>
+            <p>Lavada a presión, pulida, brillo en llantas y silicona. $18.</p>
+          </div>
+        </article>
+        <article class="carousel__card">
+          <img src="assets/img/real-mt09-duo.jpg" alt="Motocicletas con lavado top aplicado" loading="lazy">
+          <div class="carousel__overlay">
+            <span class="carousel__num">03</span>
+            <h3>Lavado Top</h3>
+            <p>Detallado full, restaurador de partes negras y desengrasada de motor. $25.</p>
+          </div>
+        </article>
+        <article class="carousel__card">
+          <img src="assets/img/real-suzuki-dr.jpg" alt="Suzuki DR lista con resultado de agencia" loading="lazy">
+          <div class="carousel__overlay">
+            <span class="carousel__num">04</span>
+            <h3>Resultado de Agencia</h3>
+            <p>Desarme de tapas y sillín, kit de arrastre y video del proceso. $35.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="carousel__controls">
+      <button class="carousel__btn" id="carPrev" aria-label="Anterior">←</button>
+      <button class="carousel__btn" id="carNext" aria-label="Siguiente">→</button>
+    </div>
+  </section>
+
+  <!-- ===================== 02 MENU DE SERVICIOS ===================== -->
+  <section class="services" id="servicios">
+    <div class="section-head">
+      <span class="eyebrow">02 Menú de servicios</span>
+      <h2>Precios claros, sin letra pequeña.</h2>
+      <p class="section-lead">Cada servicio indica tiempo estimado en bahía y precio de partida. El valor final se confirma al revisar el estado de tu moto.</p>
+    </div>
+
+    <div class="accordion" id="servicesAccordion">
+
+      <div class="accordion__item is-open" data-category>
+        <button class="accordion__trigger" aria-expanded="true">
+          <span class="accordion__title"><span class="accordion__num">01</span> Lavado &amp; Estética</span>
+          <span class="accordion__icon">+</span>
+        </button>
+        <div class="accordion__panel">
+          <div class="accordion__panel-inner">
+          <div class="filter-tags">
+            <span class="tag">Urbano</span><span class="tag">Sport</span><span class="tag">Touring</span><span class="tag">Enduro</span>
+          </div>
+
+          <div class="service-row">
+            <div class="service-row__info">
+              <h4>Lavado Sencillo</h4>
+              <p>Lavada a presión, jabón pH neutro y pulida.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__time">20 min</span>
+              <span class="service-row__price">$15</span>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <div class="service-row__info">
+              <h4>Lavado Básico</h4>
+              <p>Lavada a presión, jabón pH neutro, pulida, brillo en llantas y silicona.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__time">30 min</span>
+              <span class="service-row__price">$18</span>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <div class="service-row__info">
+              <h4>Lavado Top</h4>
+              <p>Lavada a presión, jabón pH neutro, detallado full, brillo en llantas, restaurador de partes negras, pulida y desengrasada de motor.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__time">50 min</span>
+              <span class="service-row__price">$25</span>
+            </div>
+          </div>
+
+          <div class="service-row">
+            <div class="service-row__info">
+              <h4>Lavado con Resultado de Agencia</h4>
+              <p>Se desmontan tapas laterales y sillín, detallado full con jabón pH neutro, brillo en llantas, restaurador de partes negras, pulida, desengrasada de motor y kit de arrastre, desengrasada a tapa piñón y cadena. Incluye video del proceso.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__time">90 min</span>
+              <span class="service-row__price">$35</span>
+            </div>
+          </div>
+
+          <a href="#reserva" class="btn btn--dark">Reservar este servicio <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion__item" data-category>
+        <button class="accordion__trigger" aria-expanded="false">
+          <span class="accordion__title"><span class="accordion__num">02</span> Protección &amp; Pintura</span>
+          <span class="accordion__icon">+</span>
+        </button>
+        <div class="accordion__panel">
+          <div class="accordion__panel-inner">
+          <div class="service-row">
+            <div class="service-row__info">
+              <h4>Sellado Cerámico Tanque &amp; Carenados</h4>
+              <p>Protección hidrofóbica de larga duración contra rayones finos, UV y suciedad.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__time">120 min</span>
+              <span class="service-row__price">Desde $90</span>
+            </div>
+          </div>
+          <div class="service-row">
+            <div class="service-row__info">
+              <h4>Pulido de Visera &amp; Óptica</h4>
+              <p>Remoción de microrrayones y opacidad, recuperando visibilidad y transparencia.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__time">40 min</span>
+              <span class="service-row__price">Desde $20</span>
+            </div>
+          </div>
+          <div class="service-row">
+            <div class="service-row__info">
+              <h4>Restauración de Escapes</h4>
+              <p>Limpieza de óxido superficial y sellado protector para metal y titanio.</p>
+            </div>
+            <div class="service-row__meta">
+              <span class="service-row__time">35 min</span>
+              <span class="service-row__price">Desde $18</span>
+            </div>
+          </div>
+          <a href="#reserva" class="btn btn--dark">Reservar este servicio <span class="arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== 03 POR QUE ELEGIRNOS ===================== -->
+  <section class="why" id="nosotros">
+    <div class="why__grid">
+      <div class="why__intro">
+        <span class="eyebrow eyebrow--light">03 Por qué nosotros</span>
+        <h2>Cuatro razones para confiar tu moto a Stiven.</h2>
+        <img src="assets/img/why-manos.jpg" alt="Motocicletas reales atendidas en Motolavado Stiven" class="why__img" loading="lazy">
+      </div>
+
+      <div class="why__list">
+        <div class="why__item">
+          <span class="why__count">01/04</span>
+          <h3>Sin rayones</h3>
+          <p>Técnica de dos cubetas, microfibras dedicadas y productos de grado automotriz en cada superficie.</p>
+        </div>
+        <div class="why__item">
+          <span class="why__count">02/04</span>
+          <h3>Productos pH Neutro</h3>
+          <p>Fórmulas que no dañan pinturas, vinilos ni sellos, cuidando el valor de reventa de tu moto.</p>
+        </div>
+        <div class="why__item">
+          <span class="why__count">03/04</span>
+          <h3>Sala de espera con café</h3>
+          <p>Lounge cómodo con café de cortesía y wifi mientras trabajamos en tu motocicleta.</p>
+        </div>
+        <div class="why__item">
+          <span class="why__count">04/04</span>
+          <h3>Sin cita previa en mañanas</h3>
+          <p>De 8:00 a 12:00 recibimos motos sin reserva para lavados rápidos, sujeto a disponibilidad.</p>
+        </div>
+      </div>
+    </div>
+    <img src="assets/img/why-agua.jpg" alt="Detalle de motor y acabado de una moto real atendida en Motolavado Stiven" class="why__strip">
+  </section>
+
+  <!-- ===================== 04 TRANSFORMACIONES ===================== -->
+  <section class="transform" id="transformaciones">
+    <div class="section-head">
+      <span class="eyebrow">04 Transformaciones</span>
+      <h2>Resultados reales, lado a lado.</h2>
+      <p class="section-lead">Desliza para comparar el estado real de ingreso contra el resultado final de bahía.</p>
+    </div>
+
+    <div class="ba-slider" id="baSlider">
+      <div class="ba-slider__frame">
+        <img src="assets/img/ba-after.jpg" alt="Motocicleta después del detailing, impecable y brillante" class="ba-slider__img ba-slider__img--after" draggable="false">
+        <div class="ba-slider__before-wrap" id="baBeforeWrap">
+          <img src="assets/img/ba-before.jpg" alt="Motocicleta antes del detailing, con polvo y falta de brillo" class="ba-slider__img ba-slider__img--before" draggable="false">
+        </div>
+        <div class="ba-slider__handle" id="baHandle">
+          <span class="ba-slider__grip">&lt; &gt;</span>
+        </div>
+        <span class="ba-slider__tag ba-slider__tag--before">Antes</span>
+        <span class="ba-slider__tag ba-slider__tag--after">Después</span>
+      </div>
+    </div>
+
+    <p class="transform__caption">Detailing Completo + Protección Cerámica — 90 minutos en bahía</p>
+  </section>
+
+  <!-- ===================== 05 PROCESO ===================== -->
+  <section class="process" id="proceso">
+    <div class="section-head section-head--light">
+      <span class="eyebrow eyebrow--light">05 Tu visita</span>
+      <h2>Tres pasos, cero fricción.</h2>
+    </div>
+
+    <div class="process__grid">
+      <div class="process__card">
+        <span class="process__num">Paso 01</span>
+        <img src="assets/img/step-1.jpg" alt="Cliente agendando su cita en recepción" loading="lazy">
+        <h3>Agenda</h3>
+        <p>Elige tu servicio y horario online en menos de 2 minutos.</p>
+      </div>
+      <div class="process__card">
+        <span class="process__num">Paso 02</span>
+        <img src="assets/img/step-2.jpg" alt="Motocicleta deportiva lista para su revisión de ingreso" loading="lazy">
+        <h3>Recepción</h3>
+        <p>Revisión de estado de pintura, cadena y puntos delicados antes de mojar.</p>
+      </div>
+      <div class="process__card">
+        <span class="process__num">Paso 03</span>
+        <img src="assets/img/step-3.jpg" alt="Motocicleta deportiva en bahía de detallado" loading="lazy">
+        <h3>Detallado</h3>
+        <p>Relájate en nuestra zona lounge con café mientras trabajamos tu moto (45 a 120 min).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 06 FAQ ===================== -->
+  <section class="social" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">06 Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas antes de que llegues.</h2>
+    </div>
+
+    <div class="faq">
+      <div class="accordion accordion--faq" id="faqAccordion">
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span class="accordion__title">¿Usan hidrolavadora a alta presión sobre partes eléctricas?</span>
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+            <div class="accordion__panel-content">
+              <p>No. Usamos presión controlada y boquillas específicas, evitando siempre conectores, centralitas y zonas eléctricas sensibles. El lavado se hace con técnica manual asistida.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span class="accordion__title">¿Cobran diferente según el cilindraje?</span>
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+            <div class="accordion__panel-content">
+              <p>El precio varía según tamaño y tipo de carenado, no solo cilindraje. Confirmamos el valor final al recibir la moto, antes de iniciar cualquier servicio.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span class="accordion__title">¿Aceptan motos sin cita previa?</span>
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+            <div class="accordion__panel-content">
+              <p>Sí, de 8:00 a 12:00 recibimos motos sin reserva para lavados rápidos, sujeto a disponibilidad de bahías. Para detailing completo recomendamos agendar.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span class="accordion__title">¿Qué productos usan en pintura y plásticos?</span>
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+            <div class="accordion__panel-content">
+              <p>Trabajamos con espumas pH neutro, ceras carnauba, sellados cerámicos y descontaminantes férricos de grado automotriz profesional, seguros para toda superficie.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger" aria-expanded="false">
+            <span class="accordion__title">¿Cuánto tiempo debo dejar la moto?</span>
+            <span class="accordion__icon">+</span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__panel-inner">
+            <div class="accordion__panel-content">
+              <p>Entre 45 y 120 minutos según el servicio elegido. Puedes esperar en nuestra zona lounge con café o dejarla y coordinar la hora de recogida.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 GALERÍA REAL ===================== -->
+  <section class="gallery" id="galeria">
+    <div class="section-head">
+      <span class="eyebrow">07 Galería real</span>
+      <h2>Motos reales, clientes reales.</h2>
+      <p class="section-lead">Una muestra de las motocicletas que hemos atendido en el estudio.</p>
+    </div>
+    <div class="gallery__grid">
+      <figure class="gallery__item">
+        <img src="assets/img/gallery-mt07.jpg" alt="Yamaha MT-07 camuflada atendida en Motolavado Stiven" loading="lazy">
+      </figure>
+      <figure class="gallery__item">
+        <img src="assets/img/gallery-ktm-black.jpg" alt="Naked bike negra con detalles dorados atendida en Motolavado Stiven" loading="lazy">
+      </figure>
+      <figure class="gallery__item">
+        <img src="assets/img/gallery-fz6.jpg" alt="Yamaha FZ6 negra con rines rojos atendida en Motolavado Stiven" loading="lazy">
+      </figure>
+      <figure class="gallery__item">
+        <img src="assets/img/gallery-duke-orange.jpg" alt="KTM Duke naranja atendida en Motolavado Stiven" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 08 RESERVA + MAPA + FOOTER ===================== -->
+  <section class="booking" id="reserva">
+    <div class="section-head">
+      <span class="eyebrow">08 Reserva</span>
+      <h2>Agenda tu lavado en menos de 2 minutos.</h2>
+    </div>
+
+    <div class="booking__grid">
+      <form class="booking__form" id="bookingForm" novalidate>
+        <!-- Honeypot anti-spam: campo oculto que solo un bot llenaría -->
+        <div class="form-hp" aria-hidden="true">
+          <label for="fwebsite">No llenar este campo</label>
+          <input type="text" id="fwebsite" name="fwebsite" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-row">
+          <label for="fname">Nombre completo *</label>
+          <input type="text" id="fname" name="fname" required autocomplete="name" placeholder="Ej. Juan Pérez">
+          <span class="form-error" data-error-for="fname">Ingresa tu nombre completo.</span>
+        </div>
+
+        <div class="form-row form-row--split">
+          <div>
+            <label for="fphone">Teléfono / WhatsApp *</label>
+            <input type="tel" id="fphone" name="fphone" required autocomplete="tel" placeholder="322 200 6431">
+            <span class="form-error" data-error-for="fphone">Ingresa un teléfono válido.</span>
+          </div>
+          <div>
+            <label for="femail">Correo electrónico *</label>
+            <input type="email" id="femail" name="femail" required autocomplete="email" placeholder="tucorreo@email.com">
+            <span class="form-error" data-error-for="femail">Ingresa un correo válido.</span>
+          </div>
+        </div>
+
+        <div class="form-row form-row--split">
+          <div>
+            <label for="fmoto">Tipo / Cilindraje de moto *</label>
+            <input type="text" id="fmoto" name="fmoto" required placeholder="Ej. BMW S1000RR 1000cc">
+            <span class="form-error" data-error-for="fmoto">Cuéntanos qué moto traerás.</span>
+          </div>
+          <div>
+            <label for="fdate">Fecha preferida *</label>
+            <input type="date" id="fdate" name="fdate" required>
+            <span class="form-error" data-error-for="fdate">Selecciona una fecha.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="fservice">Servicio *</label>
+          <select id="fservice" name="fservice" required>
+            <option value="">Selecciona un servicio</option>
+            <option>Lavado Sencillo — $15</option>
+            <option>Lavado Básico — $18</option>
+            <option>Lavado Top — $25</option>
+            <option>Lavado con Resultado de Agencia — $35</option>
+            <option>Sellado Cerámico — desde $90</option>
+          </select>
+          <span class="form-error" data-error-for="fservice">Elige un servicio.</span>
+        </div>
+
+        <div class="form-row">
+          <label for="fnotes">Notas adicionales</label>
+          <textarea id="fnotes" name="fnotes" rows="3" placeholder="Rayones existentes, puntos de atención, hora preferida..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--dark btn--lg btn--block">Confirmar reserva <span class="arrow">→</span></button>
+      </form>
+
+      <div class="booking__side">
+        <div class="contact-card">
+          <img src="assets/img/real-mt09-duo.jpg" alt="Motocicletas atendidas en Motolavado Stiven" loading="lazy">
+          <div class="contact-card__body">
+            <h3>Motolavado Stiven</h3>
+            <p>Barrio 7 de Agosto<br>Cúcuta, Norte de Santander</p>
+            <p><strong>Horario:</strong> Martes a Domingo, 8:00 – 19:00</p>
+            <div class="contact-card__actions">
+              <a href="https://wa.me/573222006431?text=Hola%2C%20quiero%20agendar%20un%20lavado%20de%20mi%20moto" target="_blank" rel="noopener" class="btn btn--whatsapp btn--sm">
+                <svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.37 3 3.98 8.39 3.98 15.06c0 2.23.6 4.32 1.65 6.12L3.5 29l8-2.08a12.03 12.03 0 0 0 4.54.9h.01c6.67 0 12.06-5.39 12.06-12.06C28.1 9.39 22.72 3 16.04 3Zm0 21.9h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-4.75 1.24 1.27-4.63-.23-.38a9.86 9.86 0 0 1-1.52-5.28c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.63-9.19 9.63Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+                WhatsApp
+              </a>
+              <a href="tel:+573222006431" class="btn btn--outline-dark btn--sm">Llamar: 322 200 6431</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe
+            title="Ubicación de Motolavado Stiven"
+            src="https://www.google.com/maps?q=7.8997897,-72.5266953&z=17&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=7.8997897,-72.5266953&destination_place_id=&travelmode=driving" target="_blank" rel="noopener" class="map-card__directions">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42ZM14 14.5V12h-3v3H9v-4a1 1 0 0 1 1-1h4V7.5l3.5 3.5-3.5 3.5Z"/></svg>
+            Cómo llegar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONFIRMATION MODAL ===================== -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" aria-label="Cerrar">&times;</button>
+      <div class="modal__icon">✓</div>
+      <h3 id="modalTitle">¡Reserva lista para enviar!</h3>
+      <p>Abrimos WhatsApp con tu reserva. Solo falta que toques <strong>Enviar</strong> en la conversación para confirmarla con nosotros. Si no se abrió, usa el botón de abajo.</p>
+      <dl class="modal__summary" id="modalSummary"></dl>
+      <a href="#" id="modalWhatsapp" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">Abrir WhatsApp</a>
+      <button class="btn btn--dark btn--block" id="modalOk">Entendido</button>
+    </div>
+  </div>
+
+  <!-- ===================== BOTÓN FLOTANTE WHATSAPP ===================== -->
+  <a href="https://wa.me/573222006431?text=Hola%2C%20quiero%20agendar%20un%20lavado%20de%20mi%20moto" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.37 3 3.98 8.39 3.98 15.06c0 2.23.6 4.32 1.65 6.12L3.5 29l8-2.08a12.03 12.03 0 0 0 4.54.9h.01c6.67 0 12.06-5.39 12.06-12.06C28.1 9.39 22.72 3 16.04 3Zm0 21.9h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-4.75 1.24 1.27-4.63-.23-.38a9.86 9.86 0 0 1-1.52-5.28c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.63-9.19 9.63Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__col">
+      <span class="logo logo--footer">
+        <span class="logo__mark logo__mark--photo" aria-hidden="true">
+          <img src="assets/img/logo-stiven.jpg" alt="">
+        </span>
+        <span class="logo__text">STIVEN<span class="logo__sub">MOTOLAVADO</span></span>
+      </span>
+      <p>Lavado y detailing profesional de motocicletas. Precisión, productos pH neutro y cuidado extremo en cada cita.</p>
+    </div>
+    <div class="footer__col">
+      <h4>Navegación</h4>
+      <a href="#servicios">Servicios</a>
+      <a href="#nosotros">Por qué nosotros</a>
+      <a href="#transformaciones">Transformaciones</a>
+      <a href="#proceso">El proceso</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#galeria">Galería</a>
+    </div>
+    <div class="footer__col">
+      <h4>Contacto</h4>
+      <p>Barrio 7 de Agosto<br>Cúcuta, Norte de Santander</p>
+      <p>322 200 6431</p>
+      <p>Martes a Domingo · 8:00 – 19:00</p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span id="year"></span> Motolavado Stiven. Todos los derechos reservados.</span>
+  </div>
+  <div class="footer__bigword" aria-hidden="true">STIVEN</div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
