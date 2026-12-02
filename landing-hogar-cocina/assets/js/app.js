@@ -73,7 +73,8 @@
 
     setText("[data-price]", money(P.price));
     setText("[data-list-price]", P.listPrice ? money(P.listPrice) : "");
-    var off = P.listPrice && P.price ? Math.round((1 - P.price / P.listPrice) * 100) : 0;
+    var off = P.discount != null ? P.discount
+      : (P.listPrice && P.price ? Math.round((1 - P.price / P.listPrice) * 100) : 0);
     $$("[data-discount]").forEach(function (el) {
       if (off > 0) el.textContent = off + "% OFF"; else el.remove();
     });
@@ -176,7 +177,10 @@
     var host = $("[data-catalog]");
     if (!host) return;
     host.innerHTML = (CFG.catalog || []).map(function (c) {
-      var off = c.listPrice && c.price ? Math.round((1 - c.price / c.listPrice) * 100) : 0;
+      /* `discount` es el porcentaje que muestra Mercado Libre. Solo se calcula
+         cuando la publicación no lo informa, para no contradecirla. */
+      var off = c.discount != null ? c.discount
+        : (c.listPrice && c.price ? Math.round((1 - c.price / c.listPrice) * 100) : 0);
       return '<a class="card" href="' + esc(affiliate(c.url)) + '" target="_blank" rel="nofollow sponsored noopener">' +
         '<div class="card__media"><img src="' + esc(c.image) + '" alt="' + esc(c.name) + '" width="900" height="900" loading="lazy" decoding="async">' +
         (c.niche ? '<span class="card__niche">' + esc(c.niche) + "</span>" : "") +

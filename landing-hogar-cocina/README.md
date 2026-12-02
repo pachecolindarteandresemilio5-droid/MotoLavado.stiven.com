@@ -149,7 +149,9 @@ HTML5 + CSS moderno (sin framework, sin build) · **Lenis** para el scroll suave
 
 ## 5. Antes de publicar — importante
 
-- [ ] Pegar el **enlace de afiliado real** en `AFFILIATE_URL` (y en cada producto del catálogo si quieres enlaces distintos).
+- [ ] Pegar el **enlace de afiliado real** en `AFFILIATE_URL`. Para que una tarjeta del catálogo
+      lleve a su propia publicación, pon su enlace en el campo `url` de esa entrada; si lo dejas
+      vacío usa el `AFFILIATE_URL` general. Las cuatro primeras tarjetas ya tienen el suyo.
 - [ ] Reemplazar **precios, calificaciones y número de opiniones** con los datos reales de la publicación. Los que vienen son de ejemplo.
 - [ ] Reemplazar los **testimonios** de `reviews.items` por reseñas reales de la publicación, o borrar la sección. No publiques reseñas inventadas: es engañoso y Mercado Libre puede sancionar la cuenta de afiliado.
 - [ ] Verificar los **tiempos de entrega** del mapa con la cobertura real de tu publicación.
