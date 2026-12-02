@@ -120,6 +120,16 @@ eso no se puede meter dentro del archivo.
 
 Cada vez que cambies `config.js`, vuelve a generarlo.
 
+**¿No se ven las fotos?** Genera la versión con las imágenes dentro del archivo:
+
+```bash
+python3 tools/construir-html-unico.py --fotos   # landing-completa-con-fotos.html (2,3 MB)
+```
+
+Esa versión no pide ninguna foto a internet, así que se ve aunque un bloqueador de anuncios,
+una red con restricciones o un cambio de URL en Mercado Libre tumben el CDN. Pesa más: úsala
+si la versión ligera te muestra huecos.
+
 ### Arrastrar y soltar (sin Git)
 Comprime el contenido de esta carpeta y suéltalo en
 [app.netlify.com/drop](https://app.netlify.com/drop). Funciona igual.

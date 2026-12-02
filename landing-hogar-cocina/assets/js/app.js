@@ -662,7 +662,16 @@
       });
     }
 
-    /* Reveals */
+    /* Reveals. Si el navegador no trae IntersectionObserver, se muestra todo
+       de una vez: más vale sin animación que con media página invisible. */
+    function mostrarTodo() {
+      $$(".reveal, [data-split], [data-stagger]").forEach(function (el) {
+        el.classList.add("is-in");
+        $$(".reveal-line", el).forEach(function (l) { l.classList.add("is-in"); });
+      });
+    }
+    if (!("IntersectionObserver" in window)) { mostrarTodo(); return; }
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -687,6 +696,18 @@
 
     $$(".reveal, [data-split], [data-stagger]").forEach(function (el) { io.observe(el); });
 
+    /* Seguro adicional: si algo quedó invisible pasados 4 segundos (un
+       observer que no disparó, una pestaña en segundo plano), se muestra. */
+    setTimeout(function () {
+      $$(".reveal, [data-split], [data-stagger]").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (!el.classList.contains("is-in") && r.top < window.innerHeight * 2) {
+          el.classList.add("is-in");
+          $$(".reveal-line", el).forEach(function (l) { l.classList.add("is-in"); });
+        }
+      });
+    }, 4000);
+
     /* Parallax suave de la imagen del hero */
     if (!REDUCED) {
       var pxEls = $$("[data-parallax]");
@@ -705,8 +726,25 @@
     }
   }
 
+  /* ── Imágenes que no cargan ───────────────────────────────────────────── */
+  /* Un bloqueador de anuncios, una red con restricciones o una URL caducada
+     pueden tumbar una foto. En vez del icono de imagen rota, se deja un
+     bloque neutro con el nombre del producto. */
+  function initImagenesRotas() {
+    document.addEventListener("error", function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== "IMG") return;
+      var caja = img.closest(".card__media, .hero__frame, .gallery__media figure, .ambience__item");
+      if (!caja) { img.style.visibility = "hidden"; return; }
+      caja.classList.add("is-missing");
+      caja.setAttribute("data-missing-label", img.getAttribute("alt") || "Foto no disponible");
+      img.style.visibility = "hidden";
+    }, true);
+  }
+
   /* ── Arranque ─────────────────────────────────────────────────────────── */
   function boot() {
+    initImagenesRotas();
     renderBrand();
     renderHero();
     renderBenefits();
