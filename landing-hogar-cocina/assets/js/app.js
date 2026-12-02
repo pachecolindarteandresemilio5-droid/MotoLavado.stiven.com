@@ -120,6 +120,28 @@
     }).join("");
   }
 
+  function renderAmbience() {
+    var section = $("[data-ambience]");
+    var amb = CFG.ambience || {};
+    var imgs = (amb.images || []).filter(function (x) { return x && x.image; }).slice(0, 3);
+    /* Sin imágenes de ambiente, la sección no se renderiza en absoluto. */
+    if (!section || !imgs.length) { if (section) section.remove(); return; }
+
+    section.hidden = false;
+    setText("[data-ambience-eyebrow]", amb.eyebrow || "");
+    setText("[data-ambience-text]", amb.text || "");
+    var title = $("[data-ambience-title]");
+    if (title) title.textContent = amb.title || "";
+
+    var grid = $("[data-ambience-grid]");
+    grid.setAttribute("data-count", imgs.length);
+    grid.innerHTML = imgs.map(function (it) {
+      return '<figure class="ambience__item"><img src="' + esc(it.image) + '" alt="' +
+        esc(it.caption || amb.title || "Ambiente de cocina") + '" loading="lazy" decoding="async">' +
+        (it.caption ? "<figcaption>" + esc(it.caption) + "</figcaption>" : "") + "</figure>";
+    }).join("");
+  }
+
   function renderWhy() {
     var host = $("[data-why]");
     if (host) {
@@ -670,6 +692,7 @@
     renderBrand();
     renderHero();
     renderBenefits();
+    renderAmbience();
     renderWhy();
     renderCatalog();
     renderReviews();

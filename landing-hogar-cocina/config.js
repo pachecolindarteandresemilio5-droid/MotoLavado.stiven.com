@@ -95,6 +95,23 @@ const PRODUCT_CONFIG = {
     { title: "Para la familia",   caption: "Rinde porciones para 5 personas en una sola tanda. Sin turnos ni esperas.",     image: "assets/img/gallery-06.jpg" },
   ],
 
+  /* ── AMBIENTE (opcional) ────────────────────────────────────────────────── */
+  /* Imágenes de ambiente de cocina para dar acabado visual a la página.
+     NO son fotos del producto: esas van en `product.image` y en `gallery`,
+     y deberían salir de la publicación real de Mercado Libre.
+     Deja el array vacío y la sección entera desaparece de la página.
+     Con 1 imagen sale una banda a todo lo ancho; con 2 o 3, una composición. */
+  ambience: {
+    eyebrow: "Así se ve en casa",
+    title: "Una cocina que funciona mejor con menos aparatos.",
+    text: "No es tener más cosas: es tener las que usas de verdad. Eso es lo que filtramos.",
+    images: [
+      // { image: "assets/img/amb-01.jpg", caption: "Cocina de mañana" },
+      // { image: "assets/img/amb-02.jpg", caption: "Mesón despejado" },
+      // { image: "assets/img/amb-03.jpg", caption: "Cena de martes" },
+    ],
+  },
+
   /* ── Por qué comprar a través de esta selección ─────────────────────────── */
   whyUs: [
     { step: "01", title: "Solo vendedores MercadoLíder Platinum", text: "Filtramos por la máxima reputación de Mercado Libre: más de 500 ventas, 98% de entregas a tiempo y menos del 2% de reclamos. Si el vendedor no es Platinum, no entra a la selección." },

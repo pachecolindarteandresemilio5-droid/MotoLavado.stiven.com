@@ -1,130 +1,108 @@
-# Prompts para generar las imágenes en Higgsfield
+# Prompts de ambiente para Higgsfield
 
-Genera estas imágenes en **higgsfield.ai** y luego pídeme que las traiga: desde Claude Code
-puedo leer tu historial de generaciones, descargarlas a `assets/img/` y cablearlas en `config.js`.
+**Qué se genera aquí y qué no.**
+
+| Imagen | De dónde sale |
+|---|---|
+| Foto principal del producto (`product.image`) | **De tu publicación de Mercado Libre.** No generada. |
+| Galería del producto (`gallery`) | **De tu publicación de Mercado Libre.** No generada. |
+| Fotos del catálogo (`catalog[].image`) | **De cada publicación de Mercado Libre.** No generadas. |
+| Ambiente (`ambience.images`) | Generadas con Higgsfield. Dan acabado visual, no muestran el producto. |
+| Imagen de compartir (`og-image.jpg`) | Generada, ambiente genérico de cocina. |
+
+La razón: una foto generada de un producto que no es exactamente el del vendedor crea una
+expectativa que la entrega no cumple. Eso son reclamos y reputación, no estética. El ambiente,
+en cambio, no promete nada concreto: solo hace que la página se vea cuidada.
+
+---
 
 ## Ajustes recomendados
 
-| Tipo de imagen | Modelo | Formato | Ajustes |
+| Para | Modelo | Formato | Ajustes |
 |---|---|---|---|
-| Producto sobre fondo limpio (hero y catálogo) | **GPT Image 2.6** (`gpt_image_2_6`) | `1:1` | quality `high`, resolution `2k`, background `opaque` |
-| Escenas de cocina (galería) | **GPT Image 2.6** o **Nano Banana Pro** | `4:5` | resolution `2k` |
-| Alternativa más plana y predecible para producto | **Recraft V4.1** | `1:1` | model_type `utility`, background_color `#F2EDE4` |
+| Ambiente de cocina | **GPT Image 2.6** (`gpt_image_2_6`) | `4:3` (la primera) y `3:4` (las otras dos) | quality `high`, resolution `2k` |
+| Alternativa | **Nano Banana Pro** (`nano_banana_pro`) | igual | resolution `2k` |
+| Banda única a todo lo ancho | GPT Image 2.6 | `21:9` | quality `high`, resolution `2k` |
 
-> Con 10 créditos del plan free no alcanza para las 19 imágenes. Empieza por la del hero y las
-> 6 de la galería, que son las que más pesan en la conversión.
+> Con 10 créditos del plan free alcanza para muy pocas. **Empieza por una sola**: con una
+> imagen la sección sale como banda ancha y ya se ve bien. Las otras dos son opcionales.
 
-## Bloque de estilo (añádelo al final de CADA prompt)
+## Bloque de estilo — añádelo al final de CADA prompt
 
 ```
-Shot on a seamless warm off-white backdrop (#F2EDE4 to #E7E0D4), soft diffused studio
-lighting from above, subtle contact shadow under the object, no props unless specified,
-no text, no logos, no watermark, centered composition, sharp focus, photorealistic
-e-commerce catalog photography, 50mm lens look.
+Warm natural daylight, soft shadows, warm off-white and oak palette (#F2EDE4, #E7E0D4,
+light oak wood), calm minimal styling, no people's faces, no text, no logos, no brand
+names, no watermark, editorial interior photography, 35mm lens look, photorealistic.
+```
+
+---
+
+## Los tres prompts
+
+### 1 · `assets/img/amb-01.jpg` — formato `4:3` (o `21:9` si solo haces una)
+
+```
+A bright minimal kitchen in the morning, light oak countertop with a clear uncluttered
+surface, white cabinets, a small ceramic bowl of lemons and a folded linen cloth, sunlight
+falling across the counter from a window on the left, nothing plugged in, calm and airy.
+```
+
+### 2 · `assets/img/amb-02.jpg` — formato `3:4`
+
+```
+Close-up of a tidy kitchen countertop corner in warm light, a wooden cutting board leaning
+upright, a stoneware mug and a linen towel on a rail, shallow depth of field, warm neutral
+tones, nothing crowded.
+```
+
+### 3 · `assets/img/amb-03.jpg` — formato `3:4`
+
+```
+A home dinner table set for two on a weekday evening, simple ceramic plates and water
+glasses, warm lamp light from above, a kitchen softly out of focus in the background,
+unstyled and lived-in, seen from a low three-quarter angle.
+```
+
+### Extra · `assets/img/og-image.jpg` — formato `16:9`
+
+```
+A warm minimal kitchen counter seen from the side, light oak surface with soft morning light,
+generous empty space on the right half of the frame for a text overlay, nothing on the
+counter except a linen cloth.
 ```
 
 ---
 
-## 1. Hero — `assets/img/hero-product.jpg` · 1:1
+## Cómo las conecto a la página
 
-```
-Professional product photograph of a modern digital air fryer, matte black body with a
-brushed stainless accent, 6.5 litre pull-out basket, illuminated touchscreen control panel
-on the front, three-quarter front view, slightly above eye level.
-```
+En `config.js`, dentro de `ambience`, descomenta y ajusta las rutas:
 
-## 2. Galería — formato 4:5
-
-**`gallery-01.jpg` · Vista frontal**
-```
-Straight-on front view of a modern black digital air fryer, the touchscreen control panel
-glowing softly with temperature and timer readouts, fine brushed texture visible on the
-housing, tight product framing.
-```
-
-**`gallery-02.jpg` · Canasta extraíble**
-```
-Close-up of the pull-out basket of a black digital air fryer, basket halfway out, showing
-the non-stick dark grey crisping tray and removable divider, clean and empty, shallow depth
-of field on the basket handle.
+```js
+ambience: {
+  eyebrow: "Así se ve en casa",
+  title: "Una cocina que funciona mejor con menos aparatos.",
+  text: "No es tener más cosas: es tener las que usas de verdad. Eso es lo que filtramos.",
+  images: [
+    { image: "assets/img/amb-01.jpg", caption: "Cocina de mañana" },
+    { image: "assets/img/amb-02.jpg", caption: "Mesón despejado" },
+    { image: "assets/img/amb-03.jpg", caption: "Cena de martes" },
+  ],
+},
 ```
 
-**`gallery-03.jpg` · En tu mesón**
-```
-A modern black digital air fryer sitting on a light oak kitchen countertop in a bright
-minimal kitchen, white cabinets softly out of focus behind, morning daylight from the left,
-wide framing that shows how little counter space it takes.
-```
+- **`images` vacío** → la sección entera desaparece de la página. Es el estado por defecto.
+- **1 imagen** → banda a todo lo ancho (21:9).
+- **2 imágenes** → dos columnas iguales.
+- **3 imágenes** → la primera grande a dos columnas, las otras dos verticales al lado.
 
-**`gallery-04.jpg` · Resultados**
-```
-Overhead view of golden crispy french fries and roasted chicken thighs in the open basket of
-a black air fryer, steam rising, crisp golden crust, no oil pooling, appetising food
-photography, natural daylight.
-```
-
-**`gallery-05.jpg` · Uso diario**
-```
-A hand sliding the basket into a black digital air fryer on a kitchen counter, a plate of
-vegetables waiting beside it, warm evening kitchen light, candid everyday cooking moment,
-shallow depth of field.
-```
-
-**`gallery-06.jpg` · Para la familia**
-```
-A family dinner table seen from above with a serving of air-fried chicken and potatoes in
-the centre, four plates around it, the black air fryer visible at the edge of the frame on
-the counter behind, warm inviting light.
-```
-
-## 3. Catálogo — formato 1:1, uno por producto
-
-**`cat-espresso.jpg`** — `Compact home espresso machine in stainless steel and matte black, portafilter locked in the group head, steam wand on the right, a small white cup underneath with fresh crema, front three-quarter view.`
-
-**`cat-blender.jpg`** — `High-power countertop blender with a thick tempered glass jug, black base with a single control dial, six-blade assembly visible through the glass, three-quarter view.`
-
-**`cat-multicooker.jpg`** — `Electric multi-function pressure cooker, 6 litre, stainless steel body with a black lid and a digital control panel with program buttons, lid closed, front three-quarter view.`
-
-**`cat-kettle.jpg`** — `Gooseneck electric kettle in matte black with a long thin curved spout, temperature control base with a small digital display, side three-quarter view.`
-
-**`cat-mixer.jpg`** — `Stand mixer with a tilt-head, cream coloured body, polished stainless steel 5 litre bowl attached, wire whisk fitted, side three-quarter view.`
-
-**`cat-robot.jpg`** — `Round robot vacuum cleaner in white with a raised lidar turret on top and a dark bumper strip, seen from a high three-quarter angle on a plain surface.`
-
-**`cat-arepera.jpg`** — `Electric arepa maker / contact griddle, closed, glossy black housing with a chrome handle and a red indicator light, round griddle shape, front three-quarter view.`
-
-**`cat-pans.jpg`** — `Set of three non-stick frying pans with speckled dark grey granite coating and matte black handles, neatly stacked and slightly fanned out, three-quarter view.`
-
-**`cat-organizer.jpg`** — `Pull-out kitchen cabinet organiser in chrome wire with two tiers of spice jars and a rotating spice carousel, shown isolated as a product, three-quarter view.`
-
-**`cat-scale.jpg`** — `Slim digital kitchen scale with a tempered glass platform and a small LCD display showing a weight reading, seen from a high three-quarter angle.`
-
-**`cat-grinder.jpg`** — `Conical burr coffee grinder in matte black with a clear bean hopper on top and a grind-size dial on the side, front three-quarter view.`
-
-**`cat-water.jpg`** — `Countertop water purifier and dispenser in white and grey with a tap at the front and a visible filter cartridge section, front three-quarter view.`
-
-## 4. Imagen para compartir — `og-image.jpg` · 16:9
-
-```
-A modern black digital air fryer placed slightly left of centre on a warm off-white seamless
-backdrop, generous empty space on the right side of the frame for text overlay, soft studio
-lighting.
-```
-
----
+El texto (`eyebrow`, `title`, `text`) se edita ahí mismo. La sección se coloca entre los
+beneficios y la galería del producto.
 
 ## Después de generarlas
 
-Pídeme: **"ya generé las imágenes en Higgsfield, tráelas"**. Yo las descargo, las recorto al
-formato correcto, las optimizo y actualizo las rutas en `config.js`.
+Pídeme: **"ya generé las imágenes de ambiente, tráelas"**. Desde Claude Code puedo leer tu
+historial de generaciones de Higgsfield, descargarlas a `assets/img/`, recortarlas al formato
+correcto, optimizarlas y dejar `config.js` apuntando a ellas.
 
-Si prefieres hacerlo tú: guarda cada archivo en `assets/img/` con el nombre que aparece arriba
-y no hay que cambiar nada más, porque `config.js` ya apunta a esos nombres.
-
-## Importante
-
-Estas imágenes son **ilustrativas**, no fotos del producto que vende el vendedor de Mercado
-Libre. Para la foto principal y la galería es preferible usar las fotos reales de la
-publicación: si el comprador recibe algo distinto a lo que vio, se traduce en reclamos y en
-reputación, no solo en una foto más bonita. Las generadas funcionan bien para ambientes,
-secciones de apoyo y la imagen de compartir.
+Si prefieres hacerlo tú: guárdalas en `assets/img/` con los nombres de arriba y descomenta las
+líneas de `images`. No hay que tocar nada más.

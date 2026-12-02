@@ -344,6 +344,36 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
 .gallery--fallback .gallery__scroll { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: var(--section-y) var(--gutter); }
 .gallery--fallback .gallery__stage { position: static; height: auto; }
 
+/* ── Ambiente ───────────────────────────────────────────────────────────── */
+.ambience__grid { display: grid; gap: clamp(12px, 1.6vw, 20px); }
+.ambience__grid[data-count="1"] { grid-template-columns: 1fr; }
+.ambience__grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ambience__grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ambience__grid[data-count="3"] > :first-child { grid-column: span 2; }
+
+.ambience__item {
+  position: relative; overflow: hidden; border-radius: var(--r-l);
+  background: var(--cream-2); aspect-ratio: 4 / 3; box-shadow: var(--shadow-s);
+}
+.ambience__grid[data-count="1"] .ambience__item { aspect-ratio: 21 / 9; }
+.ambience__grid[data-count="3"] > :not(:first-child) .ambience__item { aspect-ratio: 3 / 4; }
+.ambience__item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06); transition: transform 1.2s var(--ease); will-change: transform;
+}
+.ambience__item:hover img { transform: scale(1.1); }
+.ambience__item figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 48px 22px 18px;
+  color: #fff; font-size: 0.84rem; letter-spacing: 0.01em;
+  background: linear-gradient(transparent, rgba(20, 19, 17, 0.72));
+}
+@media (max-width: 760px) {
+  .ambience__grid[data-count="2"], .ambience__grid[data-count="3"] { grid-template-columns: 1fr; }
+  .ambience__grid[data-count="3"] > :first-child { grid-column: span 1; }
+  .ambience__grid[data-count="1"] .ambience__item,
+  .ambience__grid[data-count="3"] > :not(:first-child) .ambience__item { aspect-ratio: 4 / 3; }
+}
+
 /* ── Por qué comprarnos (tarjetas apiladas) ─────────────────────────────── */
 .why { background: var(--paper); }
 .why__layout { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
