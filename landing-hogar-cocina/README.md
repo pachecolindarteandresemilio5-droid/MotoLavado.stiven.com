@@ -105,6 +105,21 @@ están. `--force` rehace las 20 desde cero (y sí borra las fotos reales).
 3. Build command: vacío · **Publish directory**: `landing-hogar-cocina`
 4. Deploy. (El `netlify.toml` ya trae las cabeceras de caché y seguridad.)
 
+### Un solo archivo HTML (lo más simple)
+
+```bash
+python3 tools/construir-html-unico.py      # genera landing-completa.html
+```
+
+Mete el CSS, el JavaScript y la configuración dentro del propio HTML, y apunta las fotos al CDN
+de Mercado Libre. Queda **un archivo de 121 KB que funciona solo**: súbelo a cualquier hosting,
+pégalo donde te pidan el HTML o ábrelo con doble clic. No necesita la carpeta `assets`.
+
+Siguen viniendo de internet las tipografías de Google, Lenis, GSAP y Leaflet, desde sus CDN:
+eso no se puede meter dentro del archivo.
+
+Cada vez que cambies `config.js`, vuelve a generarlo.
+
 ### Arrastrar y soltar (sin Git)
 Comprime el contenido de esta carpeta y suéltalo en
 [app.netlify.com/drop](https://app.netlify.com/drop). Funciona igual.
