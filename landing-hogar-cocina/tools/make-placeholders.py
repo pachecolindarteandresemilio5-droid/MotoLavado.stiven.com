@@ -5,8 +5,12 @@ Genera los placeholders de estudio (producto sobre fondo limpio) de la landing.
     python3 tools/make-placeholders.py
 
 Son imágenes de relleno hechas a medida para que la página se vea terminada
-antes de pegar las fotos reales de Mercado Libre. Cuando tengas los enlaces de
-las fotos reales, cámbialos en config.js: no necesitas volver a correr esto.
+antes de pegar las fotos reales de Mercado Libre.
+
+Por seguridad NO sobrescribe archivos que ya existan: si ya pusiste una foto
+real en una ranura, la respeta y la salta. Para regenerarlo todo desde cero:
+
+    python3 tools/make-placeholders.py --force
 """
 import math, os, random
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -288,6 +292,19 @@ JOBS = [
 ]
 
 if __name__ == "__main__":
+    import sys
+
+    force = "--force" in sys.argv[1:]
+    hechas = saltadas = 0
     for name, glyph, w, h, pal, sc, sh in JOBS:
+        if not force and os.path.exists(os.path.join(OUT, name)):
+            print(f"· {name} ya existe, se mantiene")
+            saltadas += 1
+            continue
         make(name, glyph, w, h, pal, sc, sh)
-    print(f"\n{len(JOBS)} imágenes generadas en assets/img/")
+        hechas += 1
+
+    print(f"\n{hechas} imágenes generadas en assets/img/")
+    if saltadas:
+        print(f"{saltadas} se mantuvieron tal cual. Usa --force para rehacerlas todas "
+              f"(ojo: eso borra las fotos reales que ya hayas puesto).")

@@ -55,11 +55,33 @@ Es la opción recomendada: carga más rápido y no depende de los servidores de 
 
 Formato ideal: **cuadrado (1:1)** para el producto y las tarjetas, **vertical (4:5)** para la galería.
 
+### La forma rápida: `traer-fotos-ml.py`
+
+Hace la descarga, el ajuste de formato y la optimización de una vez, y guarda cada imagen con
+el nombre que `config.js` ya espera (no hay que editar nada después):
+
+```bash
+python3 tools/traer-fotos-ml.py \
+  hero=https://http2.mlstatic.com/D_NQ_NP_2X_...-F.webp \
+  gallery-01=https://http2.mlstatic.com/... \
+  cat-espresso=https://http2.mlstatic.com/...
+```
+
+- Acepta URLs de Mercado Libre y también archivos locales que hayas descargado.
+- Pide sola la versión de mayor resolución de las fotos de ML (cambia el sufijo `-O`/`-V`/`-I`
+  por `-F`).
+- Ajusta al formato de cada ranura **sin deformar ni recortar el producto**: rellena hasta el
+  formato pedido con el color del propio fondo de la foto.
+- `python3 tools/traer-fotos-ml.py --help` lista todas las ranuras disponibles.
+
 ### Regenerar los placeholders
 
 ```bash
 python3 tools/make-placeholders.py      # requiere Pillow: pip install pillow
 ```
+
+No sobrescribe lo que ya exista: las ranuras donde ya pusiste una foto real se quedan como
+están. `--force` rehace las 20 desde cero (y sí borra las fotos reales).
 
 ---
 
@@ -145,7 +167,10 @@ landing-hogar-cocina/
 │   ├── css/styles.css          # sistema de diseño
 │   ├── js/app.js               # render, galería, mapa, compartir
 │   └── img/                    # imágenes (placeholders reemplazables)
-├── tools/make-placeholders.py  # regenera los placeholders
+├── tools/
+│   ├── traer-fotos-ml.py       # descarga y formatea las fotos de Mercado Libre
+│   ├── make-placeholders.py    # regenera los placeholders
+│   └── prompts-imagenes.md     # prompts de ambiente para generar con IA
 ├── vercel.json · netlify.toml  # configuración de despliegue
 └── robots.txt · sitemap.xml
 ```
