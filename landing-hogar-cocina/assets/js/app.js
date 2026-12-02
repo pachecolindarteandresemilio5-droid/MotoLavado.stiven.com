@@ -86,15 +86,24 @@
     setText("[data-cta-price]", [money(P.price), off > 0 ? "con " + off + "% de descuento" : null,
       P.soldCount].filter(Boolean).join(" · "));
 
+    /* El sello del hero sale de los sellos reales de la publicación. */
+    if (P.badges && P.badges.length) setText("[data-hero-badge]", P.badges[0]);
+
     var img = $("[data-product-image]");
     if (img && P.image) { img.src = P.image; img.alt = P.imageAlt || P.name || "Producto"; }
 
+    /* Si la publicación no informa número de opiniones, se muestran las
+       unidades vendidas en vez de inventar un dato. */
+    var opiniones = P.reviewsCount
+      ? P.reviewsCount.toLocaleString("es-CO") + " opiniones"
+      : (P.soldCount || "");
     setText("[data-rating]", (P.rating || "") + " / 5");
-    setText("[data-reviews-count]", (P.reviewsCount || 0).toLocaleString("es-CO") + " opiniones");
+    setText("[data-reviews-count]", opiniones);
     setHTML("[data-hero-stars]", stars(P.rating));
     setText("[data-rating-score]", String(P.rating || "").replace(".", ","));
     setHTML("[data-rating-stars]", stars(P.rating));
-    setText("[data-rating-meta]", (P.reviewsCount || 0).toLocaleString("es-CO") + " opiniones en Mercado Libre · " + (P.soldCount || ""));
+    setText("[data-rating-meta]", [opiniones, "en Mercado Libre"].filter(Boolean).join(" ") +
+      (P.reviewsCount && P.soldCount ? " · " + P.soldCount : ""));
 
     setHTML("[data-trust]", (P.badges || []).map(function (b) {
       return '<li class="trust__item">' + icon("verified") + esc(b) + "</li>";
@@ -176,8 +185,10 @@
         '<div class="card__body">' +
         '<h3 class="card__title">' + esc(c.name) + "</h3>" +
         '<p class="card__desc">' + esc(c.description) + "</p>" +
-        '<div class="card__meta">' + icon("star") + "<b>" + String(c.rating || "").replace(".", ",") + "</b><span>(" +
-        (c.reviews || 0).toLocaleString("es-CO") + ")</span></div>" +
+        (c.rating
+          ? '<div class="card__meta">' + icon("star") + "<b>" + String(c.rating).replace(".", ",") + "</b>" +
+            (c.reviews ? "<span>(" + c.reviews.toLocaleString("es-CO") + ")</span>" : "") + "</div>"
+          : "") +
         '<div class="card__tags">' + (c.tags || []).map(function (t) {
           return '<span class="card__tag' + (/full/i.test(t) ? " card__tag--full" : "") + '">' + esc(t) + "</span>";
         }).join("") + "</div></div>" +
@@ -191,6 +202,8 @@
     var host = $("[data-reviews]");
     if (!host) return;
     var items = (CFG.reviews && CFG.reviews.items) || [];
+    /* Sin testimonios reales no se muestra nada inventado: solo el resumen. */
+    if (!items.length) { host.remove(); return; }
     host.innerHTML = items.map(function (r) {
       return '<article class="review"><div class="review__stars">' + stars(r.stars) + "</div>" +
         "<p>“" + esc(r.text) + "”</p>" +
@@ -508,7 +521,8 @@
     var url = (CFG.brand && CFG.brand.siteUrl && CFG.brand.siteUrl.indexOf("tu-dominio") === -1)
       ? CFG.brand.siteUrl : location.href.split("#")[0];
     var title = P.name || document.title;
-    var text = (P.name || "") + (P.price ? " por " + money(P.price) : "") + " — selección verificada con Envío Full.";
+    var text = (P.name || "") + (P.price ? " por " + money(P.price) : "") +
+      (P.badges && P.badges.length ? " — " + P.badges.slice(0, 2).join(" y ").toLowerCase() + "." : ".");
     var toast = $("[data-toast]"), toastText = $("[data-toast-text]"), toastTimer = 0;
 
     function notify(msg) {

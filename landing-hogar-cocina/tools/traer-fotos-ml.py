@@ -72,7 +72,7 @@ def url_grande(url):
     """Pide la variante de mayor resolución de una imagen de Mercado Libre."""
     if "mlstatic.com" not in url:
         return url
-    return re.sub(r"-[OVISQDJ](\.(?:webp|jpg|jpeg|png))(\?.*)?$", r"-F\1", url)
+    return re.sub(r"-[A-Z]{1,2}(\.(?:webp|jpg|jpeg|png))(\?.*)?$", r"-F\1", url)
 
 
 def abrir(origen):

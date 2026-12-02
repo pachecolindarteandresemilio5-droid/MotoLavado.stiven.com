@@ -16,14 +16,19 @@ const AFFILIATE_URL = "https://mercadolibre.com/sec/TU_LINK_AQUI";   // ← tu l
 
 ```js
 product: {
-  name: "Freidora de Aire Digital 6.5 L",   // título
-  price: 389900,                            // precio actual
-  listPrice: 589900,                        // precio tachado
-  rating: 4.8,                              // calificación real de la publicación
-  reviewsCount: 2341,                       // número real de opiniones
+  name: "Juego de ollas Universal 11 piezas antiadherente color Negro",
+  price: 185989,                            // precio actual
+  listPrice: 304900,                        // precio tachado
+  rating: 4.7,                              // calificación real de la publicación
+  reviewsCount: null,                       // null = muestra las unidades vendidas
+  soldCount: "+5 mil vendidos",
   image: "assets/img/hero-product.jpg",      // foto principal
 }
 ```
+
+> **Los precios de Mercado Libre cambian.** Los de esta versión se tomaron del escaparate de
+> afiliado el 2 de diciembre de 2026. Revísalos antes de publicar y cada cierto tiempo: una
+> página que muestra un precio que ya no existe pierde la venta y la confianza.
 
 Eso es todo. El HTML y el JavaScript leen el archivo de configuración: no hay que tocarlos.
 

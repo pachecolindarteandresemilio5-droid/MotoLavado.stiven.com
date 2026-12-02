@@ -3,19 +3,19 @@
    ----------------------------------------------------------------------------
    👉 PARA LANZAR: solo cambia los valores de este archivo. No toques el HTML.
 
-   1. AFFILIATE_URL ....... pega tu link de afiliado de Mercado Libre.
-   2. PRODUCT_CONFIG ...... título, precio, imágenes y copy del producto estrella.
-   3. PRODUCT_CONFIG.catalog  otros productos de Hogar y Cocina (cada uno con su
-                              propio link de afiliado y su descripción corta).
-   4. SHIPPING_CONFIG ..... ciudades y tiempos de entrega del mapa de cobertura.
+   Los datos de esta versión (nombres, precios, descuentos, cuotas y fotos) se
+   tomaron del escaparate de afiliado https://meli.la/1py1bdL
+   el 2 de diciembre de 2026.
 
-   ⚠️  DATOS DE EJEMPLO: precios, calificaciones, número de opiniones y
-   testimonios son PLANTILLA. Reemplázalos con los datos reales que aparecen en
-   tu publicación de Mercado Libre antes de publicar la página.
+   ⚠️  LOS PRECIOS DE MERCADO LIBRE CAMBIAN. Revísalos antes de publicar y cada
+   cierto tiempo: si la página muestra un precio que ya no existe, pierdes la
+   venta y la confianza. Las fotos se actualizan con:
+
+       python3 tools/traer-fotos-ml.py hero=<url de la foto> ...
    ========================================================================== */
 
-/* ── 1. TU LINK DE AFILIADO (10% de comisión) ─────────────────────────────── */
-const AFFILIATE_URL = "https://mercadolibre.com/sec/TU_LINK_AQUI";
+/* ── 1. TU LINK DE AFILIADO ───────────────────────────────────────────────── */
+const AFFILIATE_URL = "https://meli.la/1py1bdL";
 
 /* Parámetros opcionales de seguimiento que se añaden a todos los enlaces.
    Déjalo en "" si no quieres rastreo. Ej: "utm_source=landing&utm_medium=cta" */
@@ -33,73 +33,88 @@ const PRODUCT_CONFIG = {
 
   /* ── 2. PRODUCTO ESTRELLA ───────────────────────────────────────────────── */
   product: {
-    category: "Hogar y Cocina · Electrodomésticos",
-    name: "Freidora de Aire Digital 6.5 L",
-    headline: "Comida crocante,\nsin una gota de aceite.",
+    category: "Hogar y Cocina · Ollas y baterías de cocina",
+    name: "Juego de ollas Universal 11 piezas antiadherente color Negro",
+    headline: "Tu cocina completa\nen 11 piezas.",
     /* El subtítulo admite <strong> para resaltar */
     subheadline:
-      "La freidora de aire que cocina <strong>un 40% más rápido</strong> que tu horno, " +
-      "gasta menos luz y se limpia en 30 segundos. Elegida entre 180 modelos de Mercado Libre.",
+      "El juego de ollas más vendido de Universal en Mercado Libre: " +
+      "<strong>11 piezas antiadherentes</strong> con 39% de descuento, " +
+      "envío gratis y 4,7 estrellas con más de 5 mil unidades vendidas.",
     shortDescription:
-      "6.5 litros, 1700 W, 8 programas táctiles y canasta antiadherente apta para lavavajillas. " +
-      "Rinde para 5 personas y cabe en cualquier mesón.",
+      "11 piezas antiadherentes en color negro, de Universal. Cubre de una sola compra " +
+      "lo que normalmente se arma pieza por pieza, y llega con envío gratis a todo el país.",
 
-    /* Precios (tal como aparecen en tu publicación) */
-    price: 389900,
-    listPrice: 589900,
+    /* Precios tal como aparecen en la publicación (revísalos antes de publicar) */
+    price: 185989,
+    listPrice: 304900,
     currency: "COP",
     currencySymbol: "$",
     locale: "es-CO",
-    installments: { count: 12, amount: 32491, interestFree: true },
+    installments: { count: 3, amount: 61996, interestFree: true },
 
-    /* Reputación — usa los números REALES de la publicación */
-    rating: 4.8,
-    reviewsCount: 2341,
-    soldCount: "+10 mil vendidos",
+    /* Reputación real de la publicación. reviewsCount en null = no se muestra
+       el número de opiniones (la publicación informa unidades vendidas). */
+    rating: 4.7,
+    reviewsCount: null,
+    soldCount: "+5 mil vendidos",
 
-    /* Sellos de confianza de Mercado Libre */
-    badges: ["MercadoLíder Platinum", "Envío Full gratis", "Compra Protegida", "12 meses de garantía"],
+    /* Sellos de confianza */
+    badges: ["Más vendido", "Envío gratis", "Compra Protegida", "3 cuotas sin interés", "10% OFF con cupón"],
 
-    /* Imagen principal (formato producto sobre fondo limpio, 1:1) */
+    /* Imagen principal (1:1) */
     image: "assets/img/hero-product.jpg",
-    imageAlt: "Freidora de aire digital de 6.5 litros sobre fondo limpio",
+    imageAlt: "Juego de ollas Universal 11 piezas antiadherente color Negro",
 
-    /* Especificaciones mostradas en la ficha */
+    /* Datos de la ficha: solo lo que aparece en la publicación */
     specs: [
-      { label: "Capacidad", value: "6.5 L" },
-      { label: "Potencia", value: "1700 W" },
-      { label: "Programas", value: "8 táctiles" },
-      { label: "Temperatura", value: "80° – 200°" },
-      { label: "Temporizador", value: "60 min" },
-      { label: "Canasta", value: "Antiadherente" },
+      { label: "Piezas", value: "11" },
+      { label: "Marca", value: "Universal" },
+      { label: "Acabado", value: "Antiadherente" },
+      { label: "Color", value: "Negro" },
+      { label: "Envío", value: "Gratis" },
+      { label: "Cuotas", value: "3 sin interés" },
     ],
   },
 
   /* ── Beneficios del día a día ───────────────────────────────────────────── */
   benefits: [
-    { icon: "clock",  title: "Cena lista en 12 minutos",      text: "Precalienta en 2 minutos y cocina mientras pones la mesa. Papas crocantes, pollo jugoso y verduras asadas sin vigilar la sartén." },
-    { icon: "drop",   title: "Hasta 85% menos grasa",         text: "El aire caliente circula a 360°: queda crocante por fuera con una cucharadita de aceite, o directamente sin nada." },
-    { icon: "bolt",   title: "Gasta menos luz que el horno",  text: "Calienta solo 6.5 litros en vez de todo el horno. Ideal para el día a día y para apartamentos pequeños." },
-    { icon: "sparkle",title: "Se limpia en 30 segundos",      text: "Canasta y bandeja antiadherentes, desmontables y aptas para lavavajillas. Sin olor a fritura en la casa." },
-    { icon: "grid",   title: "8 programas de un toque",       text: "Papas, pollo, carne, pescado, mariscos, camarones, pastelería y recalentar. Sin adivinar tiempos ni temperaturas." },
-    { icon: "shield", title: "Segura con niños en casa",      text: "Apagado automático al retirar la canasta, exterior que no se calienta y base antideslizante." },
+    { icon: "grid",    title: "Una compra en vez de 11",       text: "Ollas, sartenes y tapas en un solo pedido. Dejas de completar la cocina pieza por pieza, que siempre sale más caro y nunca combina." },
+    { icon: "drop",    title: "Antiadherente en todas las piezas",   text: "El huevo, el arroz y el pescado se despegan solos. Cocinas con una cucharadita de aceite en vez de media taza." },
+    { icon: "sparkle", title: "Se lava en segundos",                 text: "Sin costras pegadas al fondo. Una esponja suave, agua tibia y listo: es lo que más se nota cuando cocinas todos los días." },
+    { icon: "bolt",    title: "39% menos que su precio de lista",     text: "Pasó de $304,900 a $185,989 en la publicación que enlazamos. El descuento lo pone Mercado Libre, no nosotros." },
+    { icon: "clock",   title: "3 cuotas sin interés",                text: "$61,996 al mes con tarjeta de crédito, sin recargo. También puedes pagar con PSE, Efecty o débito." },
+    { icon: "shield",  title: "Envío gratis y Compra Protegida",     text: "Llega sin costo de envío y con la garantía de Mercado Libre: si no llega o llega distinto a la descripción, te devuelven el dinero." },
   ],
 
-  /* ── 3. GALERÍA CON SCROLL (ángulos, detalles y usos) ───────────────────── */
+  /* ── 3. GALERÍA CON SCROLL ──────────────────────────────────────────────── */
+  /* En esta versión la galería muestra la selección completa de baterías de
+     cocina. Si prefieres mostrar tu producto desde varios ángulos, trae las
+     fotos de la publicación con tools/traer-fotos-ml.py y cambia los textos. */
   gallery: [
-    { title: "Vista frontal",     caption: "Panel táctil digital con 8 programas y lectura de temperatura en tiempo real.", image: "assets/img/gallery-01.jpg" },
-    { title: "Canasta extraíble", caption: "6.5 L antiadherentes, con separador: proteína abajo y verduras arriba.",        image: "assets/img/gallery-02.jpg" },
-    { title: "En tu mesón",       caption: "28 × 32 cm de base: ocupa menos que una olla arrocera y cabe bajo la alacena.", image: "assets/img/gallery-03.jpg" },
-    { title: "Resultados",        caption: "Papas crocantes por fuera y suaves por dentro con una cucharadita de aceite.",  image: "assets/img/gallery-04.jpg" },
-    { title: "Uso diario",        caption: "Desayuno, almuerzo para llevar y recalentar pizza sin que quede chiclosa.",     image: "assets/img/gallery-05.jpg" },
-    { title: "Para la familia",   caption: "Rinde porciones para 5 personas en una sola tanda. Sin turnos ni esperas.",     image: "assets/img/gallery-06.jpg" },
+    { title: "Imusa Talent · 10 piezas",
+      caption: "Juego de 10 piezas de Imusa Home & Cook. 57% de descuento, 6 cuotas de $34.983 sin interés, envío gratis.",
+      image: "assets/img/gallery-01.jpg" },
+    { title: "Imusa Titanium · 9 piezas",
+      caption: "Juego de 9 piezas de Imusa Home & Cook. 31% de descuento, 6 cuotas de $54.983 sin interés, envío gratis.",
+      image: "assets/img/gallery-02.jpg" },
+    { title: "Schaffhausen · 13 piezas",
+      caption: "Juego de 13 piezas. 46% de descuento, 6 cuotas de $66.267 sin interés, envío gratis.",
+      image: "assets/img/gallery-03.jpg" },
+    { title: "Jeetee cerámica · 17 piezas",
+      caption: "Juego de 17 piezas de JEETEE. 46% de descuento, 6 cuotas de $44.736 sin interés, envío gratis.",
+      image: "assets/img/gallery-04.jpg" },
+    { title: "Jeetee granito · 23 piezas",
+      caption: "Juego de 23 piezas de JEETEE. 46% de descuento, 6 cuotas de $79.477 sin interés, envío gratis.",
+      image: "assets/img/gallery-05.jpg" },
+    { title: "Imusa Colors · 11 piezas",
+      caption: "Juego completo de Imusa Home & Cook. 26% de descuento, 3 cuotas de $93.300 sin interés, envío gratis.",
+      image: "assets/img/gallery-06.jpg" },
   ],
 
   /* ── AMBIENTE (opcional) ────────────────────────────────────────────────── */
   /* Imágenes de ambiente de cocina para dar acabado visual a la página.
-     NO son fotos del producto: esas van en `product.image` y en `gallery`,
-     y deberían salir de la publicación real de Mercado Libre.
-     Deja el array vacío y la sección entera desaparece de la página.
+     NO son fotos del producto. Deja el array vacío y la sección desaparece.
      Con 1 imagen sale una banda a todo lo ancho; con 2 o 3, una composición. */
   ambience: {
     eyebrow: "Así se ve en casa",
@@ -107,122 +122,131 @@ const PRODUCT_CONFIG = {
     text: "No es tener más cosas: es tener las que usas de verdad. Eso es lo que filtramos.",
     images: [
       // { image: "assets/img/amb-01.jpg", caption: "Cocina de mañana" },
-      // { image: "assets/img/amb-02.jpg", caption: "Mesón despejado" },
-      // { image: "assets/img/amb-03.jpg", caption: "Cena de martes" },
     ],
   },
 
   /* ── Por qué comprar a través de esta selección ─────────────────────────── */
   whyUs: [
-    { step: "01", title: "Solo vendedores MercadoLíder Platinum", text: "Filtramos por la máxima reputación de Mercado Libre: más de 500 ventas, 98% de entregas a tiempo y menos del 2% de reclamos. Si el vendedor no es Platinum, no entra a la selección." },
-    { step: "02", title: "Verificamos las reseñas una por una",   text: "Leemos las opiniones reales de los últimos 90 días y descartamos publicaciones con quejas repetidas de fallas, medidas falsas o repuestos imposibles de conseguir." },
-    { step: "03", title: "Compra protegida por Mercado Libre",    text: "Compras dentro de Mercado Libre, con su garantía: si el producto no llega o llega distinto a la descripción, te devuelven el dinero. Nosotros no tocamos tu pago ni tus datos." },
-    { step: "04", title: "Mejor precio con Envío Full",           text: "Comparamos el mismo modelo entre vendedores y enlazamos el que combina mejor precio con envío Full, el que sale de las bodegas de Mercado Libre y llega en 24–48 horas." },
+    { step: "01", title: "Solo marcas con tienda oficial", text: "Universal, Imusa, Tramontina y Jeetee venden desde su propia tienda dentro de Mercado Libre. No hay revendedores sin historial ni publicaciones genéricas sin marca." },
+    { step: "02", title: "Lo más vendido de la categoría",  text: "Cada publicación que enlazamos lleva la etiqueta «Más vendido» de Mercado Libre o acumula miles de unidades vendidas. No son productos nuevos sin rodaje." },
+    { step: "03", title: "Compra protegida por Mercado Libre", text: "Compras dentro de Mercado Libre, con su garantía: si el producto no llega o llega distinto a la descripción, te devuelven el dinero. Nosotros no tocamos tu pago ni tus datos." },
+    { step: "04", title: "Con descuento y envío gratis",    text: "Comparamos el mismo tipo de juego entre marcas y enlazamos el que combina mejor precio, envío gratis y cuotas sin interés el día que armamos la selección." },
   ],
 
   /* Comparativa: nuestra selección vs. buscar a ciegas */
   comparison: [
-    { feature: "Reputación del vendedor",      us: "MercadoLíder Platinum verificado", them: "Vendedores nuevos sin historial" },
-    { feature: "Reseñas",                      us: "Leídas y filtradas (últimos 90 días)", them: "Promedio inflado por opiniones viejas" },
-    { feature: "Precio",                       us: "El mejor entre vendedores del mismo modelo", them: "El primero que aparece en la lista" },
-    { feature: "Envío",                        us: "Envío Full: 24 – 48 h", them: "Entre 5 y 12 días, a veces sin guía" },
-    { feature: "Garantía y devolución",        us: "Compra Protegida de Mercado Libre", them: "Depende del vendedor" },
-    { feature: "Costo para ti",                us: "$0 — el mismo precio de la publicación", them: "Igual, pero sin la curaduría" },
+    { feature: "Quién vende",                 us: "Tienda oficial de la marca", them: "Revendedores sin historial" },
+    { feature: "Rodaje del producto",         us: "Etiqueta «Más vendido» o miles de unidades", them: "Publicaciones nuevas sin ventas" },
+    { feature: "Precio",                      us: "Con el descuento vigente del día", them: "El primero que aparece en la lista" },
+    { feature: "Envío",                       us: "Envío gratis a todo el país", them: "Costo de envío aparte" },
+    { feature: "Garantía y devolución",       us: "Compra Protegida de Mercado Libre", them: "Depende del vendedor" },
+    { feature: "Costo para ti",               us: "$0 — el mismo precio de la publicación", them: "Igual, pero sin la curaduría" },
   ],
 
-  /* ── 3b. CATÁLOGO: más productos nicho de Hogar y Cocina ────────────────── */
-  /* Cada tarjeta tiene su propio link de afiliado (url). Si lo dejas vacío,
-     usa el AFFILIATE_URL general. */
+  /* ── 3b. CATÁLOGO: el resto de la selección ─────────────────────────────── */
+  /* Cada tarjeta puede llevar su propio link de afiliado en `url`. Si lo dejas
+     vacío, usa el AFFILIATE_URL general (tu escaparate). */
   catalog: [
-    { name: "Cafetera Espresso 20 Bares con Vaporizador", niche: "Baristas en casa",
-      description: "Bomba italiana de 20 bares y vaporizador de leche para capuchinos con crema densa. Saca espresso de cafetería sin cápsulas y con café colombiano de tu tienda de barrio.",
-      price: 529900, listPrice: 749900, rating: 4.7, reviews: 1184, image: "assets/img/cat-espresso.jpg",
-      tags: ["Full", "MercadoLíder Platinum"], url: "" },
-
-    { name: "Licuadora de Alta Potencia 2000 W · Vaso de Vidrio", niche: "La que no se quema",
-      description: "Motor de 2000 W con cuchillas de 6 puntas: pulveriza hielo, zanahoria cruda y semillas sin recalentarse. Vaso de vidrio templado que no retiene olores ni se mancha.",
-      price: 319900, listPrice: 459900, rating: 4.8, reviews: 3267, image: "assets/img/cat-blender.jpg",
-      tags: ["Full", "Cuotas sin interés"], url: "" },
-
-    { name: "Olla Multifunción Eléctrica 8 en 1 · 6 L", niche: "Cocina desatendida",
-      description: "Presión, arroz, sopa, vapor, saltear, yogur, postres y mantener caliente en un solo aparato. Programable hasta 24 horas: dejas los frijoles listos antes de salir a trabajar.",
-      price: 449900, listPrice: 629900, rating: 4.9, reviews: 876, image: "assets/img/cat-multicooker.jpg",
-      tags: ["Full", "Compra Protegida"], url: "" },
-
-    { name: "Hervidor Cuello de Ganso con Control de Temperatura", niche: "Café de filtro",
-      description: "Chorro fino y preciso para V60, Chemex y prensa francesa, con control de 40° a 100° y modo mantener caliente por 60 minutos. También sirve para té e infusiones delicadas.",
-      price: 189900, listPrice: 269900, rating: 4.8, reviews: 642, image: "assets/img/cat-kettle.jpg",
-      tags: ["Full", "MercadoLíder Platinum"], url: "" },
-
-    { name: "Batidora de Pedestal 1200 W con Bowl de 5 L", niche: "Repostería en serio",
-      description: "Amasa 1.5 kg de masa de pan sin caminar por el mesón: 6 velocidades, gancho, globo y pala incluidos. Bowl de acero de 5 L para tortas de cumpleaños completas.",
-      price: 589900, listPrice: 899900, rating: 4.7, reviews: 1523, image: "assets/img/cat-mixer.jpg",
-      tags: ["Full", "12 meses de garantía"], url: "" },
-
-    { name: "Robot Aspiradora con Mapeo Láser y Trapeador", niche: "Casa sola y limpia",
-      description: "Mapea la casa con láser, evita las patas de las sillas y trapea en la misma pasada. Se programa desde el celular y vuelve solo a la base a cargarse.",
-      price: 849900, listPrice: 1299900, rating: 4.6, reviews: 958, image: "assets/img/cat-robot.jpg",
-      tags: ["Full", "Cuotas sin interés"], url: "" },
-
-    { name: "Arepera Eléctrica Antiadherente 1200 W", niche: "Clásico colombiano",
-      description: "Hace 6 arepas parejas en 8 minutos sin voltearlas ni vigilarlas. Placas antiadherentes que se limpian con un paño y bisagra que se abre 180° para usarla como plancha.",
-      price: 159900, listPrice: 229900, rating: 4.8, reviews: 2104, image: "assets/img/cat-arepera.jpg",
-      tags: ["Full", "MercadoLíder Platinum"], url: "" },
-
-    { name: "Set de Sartenes Antiadherentes de Granito · 3 Piezas", niche: "Adiós al teflón pelado",
-      description: "Recubrimiento mineral de granito libre de PFOA: el huevo se desliza con media cucharadita de aceite. Base de inducción compatible con cualquier estufa, incluida la de gas.",
-      price: 229900, listPrice: 359900, rating: 4.7, reviews: 1847, image: "assets/img/cat-pans.jpg",
-      tags: ["Full", "Compra Protegida"], url: "" },
-
-    { name: "Organizador Extraíble de Alacena con Especiero 360°", niche: "Mesones pequeños",
-      description: "Rieles que sacan toda la alacena hacia afuera: dejas de vaciar el gabinete para alcanzar el frasco del fondo. El especiero gira 360° y guarda 16 frascos en 20 cm.",
-      price: 119900, listPrice: 179900, rating: 4.6, reviews: 731, image: "assets/img/cat-organizer.jpg",
-      tags: ["Full", "Envío gratis"], url: "" },
-
-    { name: "Báscula de Cocina Digital 10 kg con App", niche: "Recetas exactas",
-      description: "Precisión de 1 gramo y función tara para pesar sobre el bowl. Se conecta al celular para convertir tazas a gramos y llevar la cuenta de macros sin calculadora.",
-      price: 79900, listPrice: 129900, rating: 4.9, reviews: 1296, image: "assets/img/cat-scale.jpg",
-      tags: ["Full", "Cuotas sin interés"], url: "" },
-
-    { name: "Molino de Café Cónico con 30 Niveles de Molienda", niche: "Grano fresco",
-      description: "Muelas cónicas de acero que no queman el grano: del polvo para espresso al grueso para prensa francesa en 30 pasos. Tolva hermética para 250 g de café.",
-      price: 269900, listPrice: 389900, rating: 4.7, reviews: 489, image: "assets/img/cat-grinder.jpg",
-      tags: ["Full", "MercadoLíder Platinum"], url: "" },
-
-    { name: "Purificador y Dispensador de Agua con Filtro de 5 Etapas", niche: "Agua sin garrafones",
-      description: "Cinco etapas de filtrado que quitan cloro, sedimentos y sabor a tubería, con dispensador de agua fría y al tiempo. Un filtro rinde 1.500 litros: unos seis meses de familia.",
-      price: 399900, listPrice: 559900, rating: 4.6, reviews: 612, image: "assets/img/cat-water.jpg",
-      tags: ["Full", "12 meses de garantía"], url: "" },
+    { name: "Juego de ollas Universal 11 piezas Ambar",
+      niche: "Universal",
+      description: "Juego de 11 piezas de Universal. 32% de descuento, 3 cuotas de $81.877 sin interés, envío gratis.",
+      price: 235630, listPrice: 350900,
+      rating: null, reviews: null, image: "assets/img/cat-01.jpg",
+      tags: ["Más vendido", "Envío gratis", "3 cuotas sin interés", "32% OFF con cupón"], url: "" },
+    { name: "Batería de cocina 7 piezas Tramontina Linz Antiadhe Starflon Negro",
+      niche: "Tienda oficial",
+      description: "Juego de 7 piezas. 3 cuotas de $99.633 sin interés, envío gratis.",
+      price: 298900, listPrice: null,
+      rating: null, reviews: null, image: "assets/img/cat-02.jpg",
+      tags: ["Envío gratis", "3 cuotas sin interés"], url: "" },
+    { name: "Batería de cocina Imusa antiadherente Talent 9 piezas color Gris",
+      niche: "Imusa Home & Cook",
+      description: "Juego de 9 piezas de Imusa Home & Cook. 50% de descuento, 3 cuotas de $69.967 sin interés, envío gratis.",
+      price: 209900, listPrice: 419900,
+      rating: null, reviews: null, image: "assets/img/cat-03.jpg",
+      tags: ["Más vendido", "Envío gratis", "3 cuotas sin interés", "10% OFF con cupón"], url: "" },
+    { name: "Juego de ollas Universal 8 piezas L39343 color Negro",
+      niche: "Tienda oficial",
+      description: "Juego de 8 piezas. 3 cuotas de $56.667 sin interés, envío gratis.",
+      price: 170000, listPrice: null,
+      rating: null, reviews: null, image: "assets/img/cat-04.jpg",
+      tags: ["Envío gratis", "3 cuotas sin interés"], url: "" },
+    { name: "Juego de utensilios cerámica antiadherente 23 Rosado",
+      niche: "Tienda oficial",
+      description: "Juego de 23 piezas. 6 cuotas de $163.165 sin interés, envío gratis.",
+      price: 978990, listPrice: null,
+      rating: null, reviews: null, image: "assets/img/cat-05.jpg",
+      tags: ["Envío gratis", "6 cuotas sin interés"], url: "" },
+    { name: "Batería de cocina Jeetee cerámica antiadherente con utensilios 25 piezas Negro",
+      niche: "JEETEE",
+      description: "Juego de 25 piezas de JEETEE. 46% de descuento, 6 cuotas de $54.451 sin interés, envío gratis.",
+      price: 326705, listPrice: 605021,
+      rating: null, reviews: null, image: "assets/img/cat-06.jpg",
+      tags: ["Más vendido", "Envío gratis", "6 cuotas sin interés"], url: "" },
+    { name: "Juego de ollas Universal 12 piezas antiadherente 6 Ultra color Negro",
+      niche: "Tienda oficial",
+      description: "Juego de 12 piezas. 13% de descuento, 3 cuotas de $106.633 sin interés, envío gratis.",
+      price: 319900, listPrice: 369900,
+      rating: null, reviews: null, image: "assets/img/cat-07.jpg",
+      tags: ["Envío gratis", "3 cuotas sin interés"], url: "" },
+    { name: "Juego de utensilios antiadherentes De Acero",
+      niche: "Tienda oficial",
+      description: "Juego completo. 6 cuotas de $229.665 sin interés, envío gratis.",
+      price: 1377990, listPrice: null,
+      rating: null, reviews: null, image: "assets/img/cat-08.jpg",
+      tags: ["Envío gratis", "6 cuotas sin interés"], url: "" },
+    { name: "Batería de cocina cerámica antiadherente Jeetee 25 piezas color Blanco",
+      niche: "JEETEE",
+      description: "Juego de 25 piezas de JEETEE. 44% de descuento, 6 cuotas de $54.794 sin interés, envío gratis.",
+      price: 328762, listPrice: 587136,
+      rating: null, reviews: null, image: "assets/img/cat-09.jpg",
+      tags: ["Más vendido", "Envío gratis", "6 cuotas sin interés"], url: "" },
+    { name: "Batería de cocina 17 piezas antiadherente cerámica Mango Desmontable Apta Para inducción",
+      niche: "JEETEE",
+      description: "Juego de 17 piezas de JEETEE. 43% de descuento, 6 cuotas de $45.311 sin interés, envío gratis.",
+      price: 271865, listPrice: 478710,
+      rating: null, reviews: null, image: "assets/img/cat-10.jpg",
+      tags: ["Más vendido", "Envío gratis", "6 cuotas sin interés", "15% OFF con cupón"], url: "" },
+    { name: "Batería de cocina antiadherente Granito Jeetee 16 piezas Gris Ollas Y Sartenes",
+      niche: "JEETEE",
+      description: "Juego de 16 piezas de JEETEE. 53% de descuento, 6 cuotas de $49.105 sin interés, envío gratis.",
+      price: 294631, listPrice: 639152,
+      rating: null, reviews: null, image: "assets/img/cat-11.jpg",
+      tags: ["Envío gratis", "6 cuotas sin interés", "15% OFF con cupón"], url: "" },
+    { name: "Set de utensilios 12 piezas en silicona Elegantes color Gris",
+      niche: "Tienda oficial",
+      description: "Juego de 12 piezas. Envío gratis.",
+      price: 29990, listPrice: null,
+      rating: null, reviews: null, image: "assets/img/cat-12.jpg",
+      tags: ["Más vendido", "Envío gratis"], url: "" },
   ],
 
-  /* ── Testimonios (PLANTILLA: pega aquí reseñas reales de la publicación) ── */
+  /* ── Reseñas ────────────────────────────────────────────────────────────── */
+  /* items vacío = no se muestra la cuadrícula de testimonios, solo el resumen
+     de calificación. Si pegas reseñas, que sean REALES de la publicación. */
   reviews: {
-    /* Deja en false si no quieres publicar calificaciones en los datos
-       estructurados (Google penaliza reseñas no verificables). */
     useSchema: false,
-    items: [
-      { name: "Diana R.", city: "Bogotá",    text: "Llegó en 24 horas con envío Full. La uso todos los días para el almuerzo de los niños y el recibo de la luz no subió.", stars: 5 },
-      { name: "Camilo A.", city: "Medellín", text: "Venía mirando freidoras hace semanas y todas parecían iguales. Compré la de este enlace por el vendedor y no tuve ningún problema.", stars: 5 },
-      { name: "Luz M.", city: "Cali",        text: "La canasta se lava en segundos y no deja olor a fritura en el apartamento. Lo que más me gustó.", stars: 4 },
-    ],
+    items: [],
   },
 
   /* ── Preguntas frecuentes ───────────────────────────────────────────────── */
   faq: [
     { q: "¿Le cuesta más caro comprar por este enlace?", a: "No. Pagas exactamente el mismo precio que aparece en Mercado Libre. El enlace es de afiliado: Mercado Libre nos paga una comisión por la recomendación y a ti no te cobra nada extra." },
-    { q: "¿A quién le compro, a ustedes o a Mercado Libre?", a: "Le compras directamente al vendedor dentro de Mercado Libre, con Compra Protegida, factura y garantía. Nosotros solo seleccionamos la publicación: no manejamos tu pago, tu dirección ni tus datos." },
-    { q: "¿Cuánto tarda el envío?", a: "Las publicaciones que seleccionamos tienen Envío Full, que sale de las bodegas de Mercado Libre: 24 a 48 horas en ciudades principales y 2 a 5 días en el resto del país. Puedes verificar tu ciudad en el mapa de cobertura." },
-    { q: "¿Y si el producto llega con fallas?", a: "Tienes 30 días para devolverlo gratis y la garantía del fabricante (12 meses en este modelo). La devolución se hace desde la app de Mercado Libre, sin pasar por nosotros." },
-    { q: "¿Puedo pagar a cuotas?", a: "Sí. La publicación acepta cuotas sin interés con tarjeta de crédito, además de PSE, Efecty y débito. Las cuotas las define Mercado Libre al momento de pagar." },
-    { q: "¿Por qué recomiendan este modelo y no el más barato?", a: "Porque el más barato suele tener canasta sin recubrimiento y termostato impreciso: se quema por fuera y queda cruda por dentro. Este es el punto donde el precio y la durabilidad se cruzan." },
+    { q: "¿A quién le compro, a ustedes o a Mercado Libre?", a: "Le compras directamente a la tienda oficial de la marca dentro de Mercado Libre, con Compra Protegida, factura y garantía. Nosotros solo seleccionamos la publicación: no manejamos tu pago, tu dirección ni tus datos." },
+    { q: "¿El precio que veo aquí es el de hoy?", a: "Los precios de esta página se tomaron el día que armamos la selección y Mercado Libre los cambia con frecuencia. El precio que manda es el de la publicación: ábrela antes de comprar y verifica el valor y el descuento vigentes." },
+    { q: "¿Cuánto tarda el envío?", a: "Las publicaciones de la selección tienen envío gratis. El tiempo depende de tu ciudad: 24 a 48 horas en las ciudades principales y de 2 a 7 días en el resto del país. Puedes verificar tu ciudad en el mapa de cobertura." },
+    { q: "¿Y si el producto llega con fallas?", a: "Tienes 30 días para devolverlo gratis y la garantía del fabricante. La devolución se hace desde la app de Mercado Libre, sin pasar por nosotros." },
+    { q: "¿Sirven para estufa de inducción?", a: "Depende del juego: no todas las baterías antiadherentes son compatibles con inducción. La ficha técnica de cada publicación lo dice en «Compatible con inducción». Revísalo ahí antes de comprar si tu estufa es de inducción." },
   ],
 
   /* ── Aviso legal de afiliación (obligatorio y honesto) ──────────────────── */
   disclosure:
     "Esta página contiene enlaces de afiliado de Mercado Libre. Si compras a través de ellos, " +
     "recibimos una comisión de Mercado Libre sin ningún costo adicional para ti. Los precios, " +
-    "calificaciones y tiempos de entrega los define Mercado Libre y pueden cambiar en cualquier momento. " +
-    "No somos Mercado Libre ni el fabricante del producto.",
+    "descuentos, calificaciones y tiempos de entrega los define Mercado Libre y pueden cambiar " +
+    "en cualquier momento: el valor que manda es el de la publicación. Las fotos de los productos " +
+    "pertenecen a sus respectivas marcas y provienen de las publicaciones enlazadas. " +
+    "No somos Mercado Libre ni fabricantes de estos productos.",
 };
 
 /* ── 4. MAPA DE COBERTURA DE ENVÍOS ───────────────────────────────────────── */
