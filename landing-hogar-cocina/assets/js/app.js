@@ -160,17 +160,6 @@
           '<h3 class="h3">' + esc(w.title) + "</h3><p>" + esc(w.text) + "</p></article>";
       }).join("");
     }
-    var cmp = $("[data-compare]");
-    if (cmp) {
-      var head = '<div class="compare__row"><div class="compare__head">Criterio</div>' +
-        '<div class="compare__head compare__head--us">Con nuestra selección</div>' +
-        '<div class="compare__head">Buscando a ciegas</div></div>';
-      cmp.innerHTML = head + (CFG.comparison || []).map(function (r) {
-        return '<div class="compare__row"><div class="compare__feature">' + esc(r.feature) + "</div>" +
-          '<div class="compare__us">' + icon("check-circle") + "<span>" + esc(r.us) + "</span></div>" +
-          '<div class="compare__them">' + icon("x-circle") + "<span>" + esc(r.them) + "</span></div></div>";
-      }).join("");
-    }
   }
 
   function renderCatalog() {

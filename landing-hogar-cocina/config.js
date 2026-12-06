@@ -25,7 +25,7 @@ const PRODUCT_CONFIG = {
   /* ── Marca de la página (tu "selección curada") ─────────────────────────── */
   brand: {
     name: "Casa & Sazón",
-    tagline: "Selección curada",
+    tagline: "Ofertas de cocina",
     /* Dominio donde publicarás (se usa en Open Graph y en el botón compartir) */
     siteUrl: "https://tu-dominio.vercel.app",
     whatsapp: "", // opcional: "573001112233" para el botón de WhatsApp directo
@@ -38,12 +38,11 @@ const PRODUCT_CONFIG = {
     headline: "Tu cocina completa\nen 11 piezas.",
     /* El subtítulo admite <strong> para resaltar */
     subheadline:
-      "El juego de ollas más vendido de Universal en Mercado Libre: " +
-      "<strong>11 piezas antiadherentes</strong> con 39% de descuento, " +
-      "envío gratis y 4,7 estrellas con más de 5 mil unidades vendidas.",
+      "<strong>11 piezas antiadherentes</strong> de Universal. Está en $185.989 " +
+      "con envío gratis y es el juego de ollas más vendido de la categoría.",
     shortDescription:
-      "11 piezas antiadherentes en color negro, de Universal. Cubre de una sola compra " +
-      "lo que normalmente se arma pieza por pieza, y llega con envío gratis a todo el país.",
+      "Ollas con tapa, cacerolas y sartenes en antiadherente negro. Alcanza para " +
+      "montar la cocina sin ir comprando pieza por pieza.",
 
     /* Precios tal como aparecen en la publicación (revísalos antes de publicar) */
     price: 185989,
@@ -79,13 +78,16 @@ const PRODUCT_CONFIG = {
   },
 
   /* ── Beneficios del día a día ───────────────────────────────────────────── */
+  /* ── Beneficios ─────────────────────────────────────────────────────────── */
   benefits: [
-    { icon: "grid",    title: "Una compra en vez de 11",       text: "Ollas, sartenes y tapas en un solo pedido. Dejas de completar la cocina pieza por pieza, que siempre sale más caro y nunca combina." },
-    { icon: "drop",    title: "Antiadherente en todas las piezas",   text: "El huevo, el arroz y el pescado se despegan solos. Cocinas con una cucharadita de aceite en vez de media taza." },
-    { icon: "sparkle", title: "Se lava en segundos",                 text: "Sin costras pegadas al fondo. Una esponja suave, agua tibia y listo: es lo que más se nota cuando cocinas todos los días." },
-    { icon: "bolt",    title: "39% menos que su precio de lista",     text: "Pasó de $304,900 a $185,989 en la publicación que enlazamos. El descuento lo pone Mercado Libre, no nosotros." },
-    { icon: "clock",   title: "3 cuotas sin interés",                text: "$61,996 al mes con tarjeta de crédito, sin recargo. También puedes pagar con PSE, Efecty o débito." },
-    { icon: "shield",  title: "Envío gratis y Compra Protegida",     text: "Llega sin costo de envío y con la garantía de Mercado Libre: si no llega o llega distinto a la descripción, te devuelven el dinero." },
+    { icon: "grid", title: "Las 11 piezas de una vez",
+      text: "Vienen las ollas con sus tapas, las cacerolas y los sartenes. Armar la cocina pieza por pieza termina costando más y nunca queda del mismo juego." },
+    { icon: "drop", title: "No se pega",
+      text: "Huevo, arroz, carne. Con media cucharadita de aceite basta, y después el lavado es de una pasada." },
+    { icon: "bolt", title: "$185.989 con envío gratis",
+      text: "El precio de lista es $304.900. El descuento lo pone Mercado Libre y puede cambiar cualquier día, así que confírmalo en la publicación." },
+    { icon: "shield", title: "Compra Protegida",
+      text: "Si no llega, o llega distinto a la descripción, Mercado Libre devuelve la plata. La garantía la maneja ellos, no yo." },
   ],
 
   /* ── 3. GALERÍA CON SCROLL ──────────────────────────────────────────────── */
@@ -94,22 +96,22 @@ const PRODUCT_CONFIG = {
      fotos de la publicación con tools/traer-fotos-ml.py y cambia los textos. */
   gallery: [
     { title: "Imusa Talent · 10 piezas",
-      caption: "Juego de 10 piezas de Imusa Home & Cook. 57% de descuento, 6 cuotas de $34.983 sin interés, envío gratis.",
+      caption: "Diez piezas de Imusa en tono champaña, con tapas de vidrio.",
       image: "assets/img/gallery-01.jpg" },
     { title: "Imusa Titanium · 9 piezas",
-      caption: "Juego de 9 piezas de Imusa Home & Cook. 31% de descuento, 6 cuotas de $54.983 sin interés, envío gratis.",
+      caption: "Nueve piezas con recubrimiento de titanio, el más resistente de la lista.",
       image: "assets/img/gallery-02.jpg" },
     { title: "Schaffhausen · 13 piezas",
-      caption: "Juego de 13 piezas. 46% de descuento, 6 cuotas de $66.267 sin interés, envío gratis.",
+      caption: "Trece piezas en acero quirúrgico, aptas para inducción según la publicación.",
       image: "assets/img/gallery-03.jpg" },
     { title: "Jeetee cerámica · 17 piezas",
-      caption: "Juego de 17 piezas de JEETEE. 46% de descuento, 6 cuotas de $44.736 sin interés, envío gratis.",
+      caption: "Diecisiete piezas en cerámica negra, con cuchillos incluidos.",
       image: "assets/img/gallery-04.jpg" },
     { title: "Jeetee granito · 23 piezas",
-      caption: "Juego de 23 piezas de JEETEE. 46% de descuento, 6 cuotas de $79.477 sin interés, envío gratis.",
+      caption: "Veintitrés piezas en granito gris con mangos en cobre.",
       image: "assets/img/gallery-05.jpg" },
     { title: "Imusa Colors · 11 piezas",
-      caption: "Juego completo de Imusa Home & Cook. 26% de descuento, 3 cuotas de $93.300 sin interés, envío gratis.",
+      caption: "Once piezas en rojo, de la línea Colors de Imusa.",
       image: "assets/img/gallery-06.jpg" },
   ],
 
@@ -131,11 +133,10 @@ const PRODUCT_CONFIG = {
      Déjalo en texto: "" y la sección desaparece. */
   manifiesto: {
     texto:
-      "No vendemos ollas. Revisamos cientos de publicaciones de Mercado Libre, " +
-      "descartamos las que no tienen tienda oficial ni ventas que las respalden, " +
-      "y te dejamos el enlace de la que sí. Compras en Mercado Libre, al mismo " +
-      "precio, con la misma garantía. Nuestro trabajo es que no pierdas la tarde eligiendo.",
-    acentos: ["tienda", "oficial", "mismo", "precio", "misma", "garantía"],
+      "Esta página es una lista de ofertas de cocina que reviso en Mercado Libre. " +
+      "Pego el enlace de las que valen la pena y gano una comisión si compras. " +
+      "A ti te cuesta lo mismo.",
+    acentos: ["comisión", "mismo"],
   },
 
   /* ── AMBIENTE (opcional) ────────────────────────────────────────────────── */
@@ -153,20 +154,9 @@ const PRODUCT_CONFIG = {
 
   /* ── Por qué comprar a través de esta selección ─────────────────────────── */
   whyUs: [
-    { step: "01", title: "Solo marcas con tienda oficial", text: "Universal, Imusa, Tramontina y Jeetee venden desde su propia tienda dentro de Mercado Libre. No hay revendedores sin historial ni publicaciones genéricas sin marca." },
-    { step: "02", title: "Lo más vendido de la categoría",  text: "Cada publicación que enlazamos lleva la etiqueta «Más vendido» de Mercado Libre o acumula miles de unidades vendidas. No son productos nuevos sin rodaje." },
-    { step: "03", title: "Compra protegida por Mercado Libre", text: "Compras dentro de Mercado Libre, con su garantía: si el producto no llega o llega distinto a la descripción, te devuelven el dinero. Nosotros no tocamos tu pago ni tus datos." },
-    { step: "04", title: "Con descuento y envío gratis",    text: "Comparamos el mismo tipo de juego entre marcas y enlazamos el que combina mejor precio, envío gratis y cuotas sin interés el día que armamos la selección." },
-  ],
-
-  /* Comparativa: nuestra selección vs. buscar a ciegas */
-  comparison: [
-    { feature: "Quién vende",                 us: "Tienda oficial de la marca", them: "Revendedores sin historial" },
-    { feature: "Rodaje del producto",         us: "Etiqueta «Más vendido» o miles de unidades", them: "Publicaciones nuevas sin ventas" },
-    { feature: "Precio",                      us: "Con el descuento vigente del día", them: "El primero que aparece en la lista" },
-    { feature: "Envío",                       us: "Envío gratis a todo el país", them: "Costo de envío aparte" },
-    { feature: "Garantía y devolución",       us: "Compra Protegida de Mercado Libre", them: "Depende del vendedor" },
-    { feature: "Costo para ti",               us: "$0 — el mismo precio de la publicación", them: "Igual, pero sin la curaduría" },
+    { step: "01", title: "Tienda oficial de la marca", text: "Universal, Imusa, Tramontina y Jeetee venden directo desde su propia tienda dentro de Mercado Libre. No son revendedores sin historial." },
+    { step: "02", title: "Con ventas que las respaldan", text: "Casi todas llevan la etiqueta de más vendido o acumulan miles de unidades. No son publicaciones recién abiertas." },
+    { step: "03", title: "El pago lo maneja Mercado Libre", text: "Compras, pagas y devuelves dentro de Mercado Libre, con su garantía. Yo no toco tu plata ni tus datos: solo pongo el enlace." },
   ],
 
   /* ── 3b. CATÁLOGO: el resto de la selección ─────────────────────────────── */
@@ -175,97 +165,97 @@ const PRODUCT_CONFIG = {
   catalog: [
     { name: "Escurridor de platos expandible en acero inoxidable",
       niche: "Virtual Muebles",
-      description: "Se expande sobre el lavaplatos para secar platos, vasos y cubiertos sin ocupar mesón. 65% de descuento y 3 cuotas de $36.633 sin interés. 5 estrellas con más de 50 unidades vendidas.",
+      description: "Se estira sobre el lavaplatos y se guarda cuando no lo usas. Lleva bandeja de goteo, portacubiertos y soporte para copas.",
       price: 109900, listPrice: 319900, discount: 65,
       rating: 5.0, reviews: null, image: "assets/img/cat-13.jpg",
       tags: ["Más vendido", "3 cuotas sin interés"], url: "https://meli.la/1ooAQqq" },
     { name: "Organizador de frascos herméticos para cocina · 7 piezas",
       niche: "Organización",
-      description: "Siete recipientes herméticos para harina, arroz, café y granos, apilables y del mismo juego. 3 cuotas de $17.873 sin interés y envío gratis. 4,5 estrellas con más de 5 mil unidades vendidas.",
+      description: "Siete frascos con cierre hermético para harina, arroz, café y granos. Se apilan y se ven iguales en la alacena.",
       price: 53618, listPrice: null,
       rating: 4.5, reviews: null, image: "assets/img/cat-14.jpg",
       tags: ["Más vendido", "Envío gratis", "3 cuotas sin interés"], url: "https://meli.la/1DmCrVa" },
     { name: "Secaplatos Kilate de acero inoxidable · 66 cm, 2 niveles",
       niche: "Escurridores",
-      description: "Dos niveles y 66 cm de ancho: cabe la loza de un almuerzo completo sin amontonarla. 3 cuotas de $19.306 sin interés y envío gratis. 4,6 estrellas con más de 10 mil unidades vendidas.",
+      description: "Dos niveles y 66 cm de ancho. Le cabe la loza de un almuerzo completo y escurre sobre el mismo lavaplatos.",
       price: 57919, listPrice: null,
       rating: 4.6, reviews: null, image: "assets/img/cat-15.jpg",
       tags: ["Más vendido", "Envío gratis", "3 cuotas sin interés"], url: "https://meli.la/2oygMG1" },
     { name: "Asador portátil 2 en 1 · mini parrilla cilíndrica de acero",
       niche: "Parrilla y asados",
-      description: "Parrilla y asador cilíndrico en un mismo cuerpo de acero, del tamaño que cabe en un balcón. 47% de descuento, 6 cuotas de $19.983 sin interés y envío gratis. 4,8 estrellas.",
+      description: "Parrilla y asador cilíndrico en el mismo cuerpo de acero. Del tamaño que cabe en un balcón o en un patio chico.",
       price: 119899, listPrice: 229900, discount: 47,
       rating: 4.8, reviews: null, image: "assets/img/cat-16.jpg",
       tags: ["Más vendido", "Envío gratis", "6 cuotas sin interés"], url: "https://meli.la/2jD9hD9" },
     { name: "Juego de ollas Universal 11 piezas Ambar",
       niche: "Universal",
-      description: "Juego de 11 piezas de Universal. 32% de descuento, 3 cuotas de $81.877 sin interés, envío gratis.",
+      description: "El mismo juego de 11 piezas del principio, en acabado ámbar en vez de negro.",
       price: 245630, listPrice: 350900, discount: 30,
       rating: null, reviews: null, image: "assets/img/cat-01.jpg",
       tags: ["Más vendido", "Envío gratis", "3 cuotas sin interés", "32% OFF con cupón"], url: "" },
     { name: "Batería de cocina 7 piezas Tramontina Linz Antiadhe Starflon Negro",
       niche: "Tienda oficial",
-      description: "Juego de 7 piezas. 3 cuotas de $99.633 sin interés, envío gratis.",
+      description: "Siete piezas de Tramontina con recubrimiento Starflon. La foto de la publicación es la de la caja.",
       price: 298900, listPrice: null,
       rating: null, reviews: null, image: "assets/img/cat-02.jpg",
       tags: ["Envío gratis", "3 cuotas sin interés"], url: "" },
     { name: "Batería de cocina Imusa antiadherente Talent 9 piezas color Gris",
       niche: "Imusa Home & Cook",
-      description: "Juego de 9 piezas de Imusa Home & Cook. 50% de descuento, 3 cuotas de $69.967 sin interés, envío gratis.",
+      description: "Nueve piezas de Imusa en gris, con tapas de vidrio templado para ver sin destapar.",
       price: 209900, listPrice: 419900, discount: 50,
       rating: null, reviews: null, image: "assets/img/cat-03.jpg",
       tags: ["Más vendido", "Envío gratis", "3 cuotas sin interés", "10% OFF con cupón"], url: "" },
     { name: "Juego de ollas Universal 8 piezas L39343 color Negro",
       niche: "Tienda oficial",
-      description: "Juego de 8 piezas. 3 cuotas de $56.667 sin interés, envío gratis.",
+      description: "La versión corta del juego de Universal: ocho piezas, sin las cacerolas pequeñas.",
       price: 170000, listPrice: null,
       rating: null, reviews: null, image: "assets/img/cat-04.jpg",
       tags: ["Envío gratis", "3 cuotas sin interés"], url: "" },
     { name: "Juego de utensilios cerámica antiadherente 23 Rosado",
       niche: "Tienda oficial",
-      description: "Juego de 23 piezas. 6 cuotas de $163.165 sin interés, envío gratis.",
+      description: "Veintitrés piezas en cerámica rosada, con utensilios incluidos. Es el juego más grande de la lista.",
       price: 978990, listPrice: null,
       rating: null, reviews: null, image: "assets/img/cat-05.jpg",
       tags: ["Envío gratis", "6 cuotas sin interés"], url: "" },
     { name: "Batería de cocina Jeetee cerámica antiadherente con utensilios 25 piezas Negro",
       niche: "JEETEE",
-      description: "Juego de 25 piezas de JEETEE. 46% de descuento, 6 cuotas de $54.451 sin interés, envío gratis.",
+      description: "Batería de Jeetee en cerámica con los utensilios del mismo juego, 25 piezas en total.",
       price: 326705, listPrice: 605021, discount: 46,
       rating: null, reviews: null, image: "assets/img/cat-06.jpg",
       tags: ["Más vendido", "Envío gratis", "6 cuotas sin interés"], url: "" },
     { name: "Juego de ollas Universal 12 piezas antiadherente 6 Ultra color Negro",
       niche: "Tienda oficial",
-      description: "Juego de 12 piezas. 13% de descuento, 3 cuotas de $106.633 sin interés, envío gratis.",
+      description: "Doce piezas de Universal con fondo reforzado, pensado para estufa de gas.",
       price: 319900, listPrice: 369900, discount: 13,
       rating: null, reviews: null, image: "assets/img/cat-07.jpg",
       tags: ["Envío gratis", "3 cuotas sin interés"], url: "" },
     { name: "Juego de utensilios antiadherentes De Acero",
       niche: "Tienda oficial",
-      description: "Juego completo. 6 cuotas de $229.665 sin interés, envío gratis.",
+      description: "Utensilios de acero inoxidable, no de silicona. Pesan más y aguantan temperaturas altas.",
       price: 1377990, listPrice: null,
       rating: null, reviews: null, image: "assets/img/cat-08.jpg",
       tags: ["Envío gratis", "6 cuotas sin interés"], url: "" },
     { name: "Batería de cocina cerámica antiadherente Jeetee 25 piezas color Blanco",
       niche: "JEETEE",
-      description: "Juego de 25 piezas de JEETEE. 44% de descuento, 6 cuotas de $54.794 sin interés, envío gratis.",
+      description: "Veinticinco piezas de Jeetee en blanco. El acabado claro se mancha más, pero el juego es el mismo que el negro.",
       price: 328762, listPrice: 587136, discount: 44,
       rating: null, reviews: null, image: "assets/img/cat-09.jpg",
       tags: ["Más vendido", "Envío gratis", "6 cuotas sin interés"], url: "" },
     { name: "Batería de cocina 17 piezas antiadherente cerámica Mango Desmontable Apta Para inducción",
       niche: "JEETEE",
-      description: "Juego de 17 piezas de JEETEE. 43% de descuento, 6 cuotas de $45.311 sin interés, envío gratis.",
+      description: "Diecisiete piezas con mango desmontable: se apilan unas dentro de otras y ocupan la mitad del espacio.",
       price: 271865, listPrice: 478710, discount: 43,
       rating: null, reviews: null, image: "assets/img/cat-10.jpg",
       tags: ["Más vendido", "Envío gratis", "6 cuotas sin interés", "15% OFF con cupón"], url: "" },
     { name: "Batería de cocina antiadherente Granito Jeetee 16 piezas Gris Ollas Y Sartenes",
       niche: "JEETEE",
-      description: "Juego de 16 piezas de JEETEE. 53% de descuento, 6 cuotas de $49.105 sin interés, envío gratis.",
+      description: "Dieciséis piezas en acabado granito gris, de Jeetee.",
       price: 294631, listPrice: 639152, discount: 53,
       rating: null, reviews: null, image: "assets/img/cat-11.jpg",
       tags: ["Envío gratis", "6 cuotas sin interés", "15% OFF con cupón"], url: "" },
     { name: "Set de utensilios 12 piezas en silicona Elegantes color Gris",
       niche: "Tienda oficial",
-      description: "Juego de 12 piezas. Envío gratis.",
+      description: "Doce utensilios de silicona con mango de madera. No rayan el antiadherente de las ollas de arriba.",
       price: 29990, listPrice: null,
       rating: null, reviews: null, image: "assets/img/cat-12.jpg",
       tags: ["Más vendido", "Envío gratis"], url: "" },
@@ -281,22 +271,20 @@ const PRODUCT_CONFIG = {
 
   /* ── Preguntas frecuentes ───────────────────────────────────────────────── */
   faq: [
-    { q: "¿Le cuesta más caro comprar por este enlace?", a: "No. Pagas exactamente el mismo precio que aparece en Mercado Libre. El enlace es de afiliado: Mercado Libre nos paga una comisión por la recomendación y a ti no te cobra nada extra." },
-    { q: "¿A quién le compro, a ustedes o a Mercado Libre?", a: "Le compras directamente a la tienda oficial de la marca dentro de Mercado Libre, con Compra Protegida, factura y garantía. Nosotros solo seleccionamos la publicación: no manejamos tu pago, tu dirección ni tus datos." },
-    { q: "¿El precio que veo aquí es el de hoy?", a: "Los precios de esta página se tomaron el día que armamos la selección y Mercado Libre los cambia con frecuencia. El precio que manda es el de la publicación: ábrela antes de comprar y verifica el valor y el descuento vigentes." },
-    { q: "¿Cuánto tarda el envío?", a: "Las publicaciones de la selección tienen envío gratis. El tiempo depende de tu ciudad: 24 a 48 horas en las ciudades principales y de 2 a 7 días en el resto del país. Puedes verificar tu ciudad en el mapa de cobertura." },
-    { q: "¿Y si el producto llega con fallas?", a: "Tienes 30 días para devolverlo gratis y la garantía del fabricante. La devolución se hace desde la app de Mercado Libre, sin pasar por nosotros." },
-    { q: "¿Sirven para estufa de inducción?", a: "Depende del juego: no todas las baterías antiadherentes son compatibles con inducción. La ficha técnica de cada publicación lo dice en «Compatible con inducción». Revísalo ahí antes de comprar si tu estufa es de inducción." },
+    { q: "¿Me cuesta más caro comprar por aquí?", a: "No. Pagas el mismo precio que ves en la publicación. Mercado Libre me paga una comisión por la recomendación y a ti no te cobra nada extra." },
+    { q: "¿Los precios de esta página están al día?", a: "Los tomé el 2 de diciembre y Mercado Libre los cambia seguido. Abre la publicación y confirma el valor antes de pagar." },
+    { q: "¿Cuánto se demora el envío?", a: "Entre 24 y 48 horas en las ciudades principales, y de 2 a 7 días en el resto del país. Busca tu ciudad en el mapa de más abajo." },
+    { q: "¿Y si llega con fallas?", a: "Tienes 30 días para devolverlo gratis desde la app de Mercado Libre, más la garantía del fabricante. No pasa por mí." },
+    { q: "¿Sirven para estufa de inducción?", a: "No todas. La ficha técnica de cada publicación lo dice en «Compatible con inducción». Revísalo ahí si tu estufa es de inducción." },
   ],
 
   /* ── Aviso legal de afiliación (obligatorio y honesto) ──────────────────── */
   disclosure:
-    "Esta página contiene enlaces de afiliado de Mercado Libre. Si compras a través de ellos, " +
-    "recibimos una comisión de Mercado Libre sin ningún costo adicional para ti. Los precios, " +
-    "descuentos, calificaciones y tiempos de entrega los define Mercado Libre y pueden cambiar " +
-    "en cualquier momento: el valor que manda es el de la publicación. Las fotos de los productos " +
-    "pertenecen a sus respectivas marcas y provienen de las publicaciones enlazadas. " +
-    "No somos Mercado Libre ni fabricantes de estos productos.",
+    "Los enlaces de esta página son de afiliado de Mercado Libre. Si compras por ellos " +
+    "recibo una comisión y a ti no te cuesta nada extra. Los precios, descuentos y tiempos " +
+    "de entrega los pone Mercado Libre y cambian seguido, así que el valor que manda es el " +
+    "de la publicación. Las fotos son de las publicaciones enlazadas y pertenecen a cada marca. " +
+    "No soy Mercado Libre ni fabricante de estos productos.",
 };
 
 /* ── 4. MAPA DE COBERTURA DE ENVÍOS ───────────────────────────────────────── */

@@ -554,29 +554,6 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
   .why__card { position: static; }
 }
 
-/* ── Comparativa ────────────────────────────────────────────────────────── */
-.compare { border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; background: var(--paper); }
-.compare__row { display: grid; grid-template-columns: 1.1fr 1fr 1fr; align-items: stretch; border-top: 1px solid var(--line); }
-.compare__row:first-child { border-top: 0; }
-.compare__row > * { padding: 16px clamp(14px, 2vw, 24px); display: flex; align-items: center; gap: 9px; font-size: 0.9rem; }
-.compare__head { background: var(--cream-2); font-weight: 600; color: var(--ink); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.compare__head--us { background: var(--ink); color: var(--cream); }
-.compare__feature { font-weight: 500; color: var(--ink); background: var(--cream); }
-.compare__us { color: var(--ink); border-left: 1px solid var(--line); }
-.compare__us svg { width: 17px; height: 17px; color: var(--ml-green); flex: none; }
-.compare__them { color: var(--muted); border-left: 1px solid var(--line); }
-.compare__them svg { width: 17px; height: 17px; color: #c6bdb1; flex: none; }
-@media (max-width: 760px) {
-  .compare__row { grid-template-columns: 1fr; }
-  .compare__row > * { border-left: 0 !important; }
-  .compare__head { display: none; }
-  .compare__feature { border-bottom: 1px solid var(--line); font-weight: 600; }
-  .compare__us::before { content: "Con nuestra selección"; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .compare__them::before { content: "Buscando a ciegas"; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .compare__us, .compare__them { display: grid; gap: 4px; }
-  .compare__us svg, .compare__them svg { display: none; }
-}
-
 /* ── Catálogo ───────────────────────────────────────────────────────────── */
 .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: clamp(16px, 2vw, 26px); }
 .card {
