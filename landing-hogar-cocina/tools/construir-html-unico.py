@@ -107,7 +107,13 @@ def main():
         fotos = json.load(open(ORIGEN, encoding='utf-8'))
         # og:image necesita una URL absoluta para que WhatsApp y Facebook la
         # lean: si no hay una propia, se usa la foto del producto.
-        fotos.setdefault('og-image.jpg', fotos.get('hero-product.jpg', ''))
+        for ext in ('.webp', '.jpg'):
+            if 'og-image' + ext in fotos:
+                break
+            hero = fotos.get('hero-product' + ext)
+            if hero:
+                fotos['og-image' + ext] = hero
+                break
         for archivo, url in fotos.items():
             patron = f'assets/img/{archivo}'
             if patron in html:
