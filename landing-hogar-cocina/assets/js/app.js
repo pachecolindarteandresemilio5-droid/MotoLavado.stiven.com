@@ -590,6 +590,27 @@
     } catch (e) { /* la tarjeta sigue diciendo la cobertura */ }
   }
 
+  /* ── Mapa de Google (cierre, antes del pie) ───────────────────────────── */
+  function initGoogleMap() {
+    var caja = $("[data-google-map]");
+    if (!caja) return;
+    var pais = SHIP.country || "Colombia";
+    var centro = SHIP.center || [4.63, -74.1];
+    /* ll= (coordenadas) + t=m (mapa de calles) evita que Google elija vista
+       satelital con huecos de imagen a este nivel de zoom, y centra bien el
+       país en vez de desplazarlo como hace la búsqueda por nombre (q=). */
+    var zoom = Math.max(4, Math.round((SHIP.zoom || 5.4) + 0.5));
+    var src = "https://maps.google.com/maps?ll=" + centro[0] + "," + centro[1] +
+      "&z=" + zoom + "&t=m&output=embed";
+    var iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.title = "Mapa de " + pais + " en Google Maps";
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    iframe.setAttribute("allowfullscreen", "");
+    caja.appendChild(iframe);
+  }
+
   /* ── Compartir ────────────────────────────────────────────────────────── */
   function initShare() {
     var url = (CFG.brand && CFG.brand.siteUrl && CFG.brand.siteUrl.indexOf("tu-dominio") === -1)
@@ -829,6 +850,7 @@
     initShare();
     initMap();
     initMiniMapa();
+    initGoogleMap();
     initMenu();
     initMotion();
     document.documentElement.classList.add("is-ready");

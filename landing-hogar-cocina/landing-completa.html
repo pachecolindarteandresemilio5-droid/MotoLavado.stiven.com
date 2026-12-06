@@ -596,9 +596,17 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
 .toast.is-visible { transform: translate(-50%, 0); opacity: 1; }
 .toast svg { width: 16px; height: 16px; color: #8fd6a8; }
 
+/* ── Mapa de Google (cierre) ────────────────────────────────────────────── */
+.google-map {
+  border-radius: var(--r-s); overflow: hidden; border: 1px solid var(--line);
+  aspect-ratio: 16 / 7; min-height: 280px; background: var(--crema-2); box-shadow: var(--sombra);
+}
+.google-map iframe { width: 100%; height: 100%; border: 0; display: block; filter: saturate(.82) contrast(.98); }
+@media (max-width: 760px) { .google-map { aspect-ratio: 4 / 5; min-height: 320px; } }
+
 /* ── Pie ────────────────────────────────────────────────────────────────── */
 .pie { position: relative; padding: clamp(40px, 6vw, 80px) 0 0; }
-.pie__tarjeta { background: var(--papel); border-radius: var(--r-s); padding: clamp(28px, 4vw, 56px); position: relative; z-index: 2; }
+.pie__tarjeta { padding: clamp(28px, 4vw, 56px) 0 0; position: relative; z-index: 2; }
 .pie__top { display: flex; align-items: start; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(30px, 4vw, 52px); }
 .pie__marca { display: grid; gap: 12px; }
 .pie__lema { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-2); max-width: 34ch; line-height: 1.4; }
@@ -902,6 +910,18 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
         </div>
         <div class="minimapa__leyenda" data-minimapa-leyenda></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ── Mapa de Google (cierre) ──────────────────────────────────────────── -->
+  <section class="section section--tight bg-papel" id="mapa-google">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cobertura</span>
+        <h2 class="h2" data-split>Un vistazo <em>en Google Maps.</em></h2>
+        <p class="lead muted">El mismo país, en el mapa que ya conoces.</p>
+      </div>
+      <div class="google-map reveal" data-google-map></div>
     </div>
   </section>
 </main>
@@ -1918,6 +1938,27 @@ window.SHIPPING_CONFIG = SHIPPING_CONFIG;
     } catch (e) { /* la tarjeta sigue diciendo la cobertura */ }
   }
 
+  /* ── Mapa de Google (cierre, antes del pie) ───────────────────────────── */
+  function initGoogleMap() {
+    var caja = $("[data-google-map]");
+    if (!caja) return;
+    var pais = SHIP.country || "Colombia";
+    var centro = SHIP.center || [4.63, -74.1];
+    /* ll= (coordenadas) + t=m (mapa de calles) evita que Google elija vista
+       satelital con huecos de imagen a este nivel de zoom, y centra bien el
+       país en vez de desplazarlo como hace la búsqueda por nombre (q=). */
+    var zoom = Math.max(4, Math.round((SHIP.zoom || 5.4) + 0.5));
+    var src = "https://maps.google.com/maps?ll=" + centro[0] + "," + centro[1] +
+      "&z=" + zoom + "&t=m&output=embed";
+    var iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.title = "Mapa de " + pais + " en Google Maps";
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    iframe.setAttribute("allowfullscreen", "");
+    caja.appendChild(iframe);
+  }
+
   /* ── Compartir ────────────────────────────────────────────────────────── */
   function initShare() {
     var url = (CFG.brand && CFG.brand.siteUrl && CFG.brand.siteUrl.indexOf("tu-dominio") === -1)
@@ -2157,6 +2198,7 @@ window.SHIPPING_CONFIG = SHIPPING_CONFIG;
     initShare();
     initMap();
     initMiniMapa();
+    initGoogleMap();
     initMenu();
     initMotion();
     document.documentElement.classList.add("is-ready");
