@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ofertas de cocina en Mercado Libre">
 <meta property="og:description" content="Juego de ollas Universal de 11 piezas con 39% de descuento y envío gratis, más otras 15 baterías de cocina revisadas.">
-<meta property="og:image" content="https://http2.mlstatic.com/D_Q_NP_2X_720680-MLA113094219073_062026-F.webp">
+<meta property="og:image" content="assets/img/og-image.webp">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -193,7 +193,7 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
   box-shadow: 0 1px 0 var(--line-soft); padding: 10px 0;
 }
 .nav__inner { display: flex; align-items: center; gap: 20px; }
-.nav__marca { display: inline-flex; align-items: center; gap: 11px; margin-right: auto; }
+.nav__marca { display: inline-flex; align-items: center; gap: 11px; margin-right: auto; padding: 9px 0; }
 .nav__rombo {
   width: 26px; height: 26px; border: 1px solid var(--line); border-radius: var(--r-xs);
   display: grid; place-items: center; flex: none;
@@ -212,6 +212,31 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
 }
 .nav__links a:hover, .nav__links a.is-activo { color: var(--tierra); }
 @media (max-width: 1080px) { .nav__links { display: none; } }
+
+.nav__menu-btn {
+  display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+  place-items: center; color: var(--ink); flex: none; transition: background-color .3s;
+}
+.nav__menu-btn:hover { background: rgba(28, 23, 20, .05); }
+.nav__menu-btn svg { width: 20px; height: 20px; }
+@media (max-width: 1080px) { .nav__menu-btn { display: grid; } }
+
+.menu {
+  position: fixed; inset: 0; z-index: 95; background: var(--crema);
+  display: grid; grid-template-rows: auto 1fr auto; padding: 16px var(--gutter) calc(28px + env(safe-area-inset-bottom));
+  opacity: 0; transform: translateY(-8px); transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.menu[hidden] { display: none; }
+.menu.is-abierto { opacity: 1; transform: none; }
+.menu__cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.menu__links { display: grid; align-content: center; gap: 4px; }
+.menu__links a {
+  font-family: var(--sans); font-weight: 300; font-size: clamp(1.8rem, 7vw, 2.6rem);
+  letter-spacing: -0.04em; color: var(--ink); padding: 10px 0; border-bottom: 1px solid var(--line-soft);
+}
+.menu__links a:last-child { border-bottom: 0; }
+.menu__pie { display: grid; gap: 12px; justify-items: start; }
+.menu__pie .btn { width: 100%; justify-content: center; }
 @media (max-width: 560px) { .nav__nombre { font-size: 1.25rem; } .nav .btn { padding: 11px 16px; font-size: 0.9rem; } }
 
 /* ── Portada ────────────────────────────────────────────────────────────── */
@@ -318,7 +343,13 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
   width: 100%; max-width: var(--ancho); margin-inline: auto; padding: 0 var(--gutter) clamp(20px, 3vh, 32px);
 }
 .slideshow__progresos { display: flex; gap: 9px; flex: 1; }
-.slideshow__p { position: relative; flex: 1; height: 2px; border-radius: 2px; padding: 0; background: rgba(246, 241, 233, .22); overflow: hidden; cursor: pointer; }
+.slideshow__p {
+  position: relative; flex: 1; height: 2px; border-radius: 2px; padding: 0;
+  background: rgba(246, 241, 233, .22); cursor: pointer;
+}
+/* La barra mide 2px pero el área de toque son 20px */
+.slideshow__p::after { content: ""; position: absolute; inset: -9px 0; }
+.slideshow__p i { border-radius: 2px; }
 .slideshow__p i { position: absolute; inset: 0; display: block; background: var(--crema); transform: scaleX(0); transform-origin: 0 50%; }
 .slideshow__p.is-hecha i { transform: scaleX(1); }
 .slideshow__flechas { display: flex; gap: 8px; }
@@ -333,7 +364,7 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
 
 /* ── Damero animado ─────────────────────────────────────────────────────── */
 .checker {
-  position: absolute; inset: -10% -5%; z-index: 0; pointer-events: none;
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
   --cuadro: 76px;
   background-image: repeating-conic-gradient(rgba(246, 241, 233, .04) 0% 25%, rgba(168, 110, 63, .1) 0% 50%);
   background-size: calc(var(--cuadro) * 2) calc(var(--cuadro) * 2);
@@ -512,6 +543,7 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
 .minimapa__texto { display: grid; gap: 4px; }
 .minimapa__texto b { font-size: 1.1rem; font-weight: 400; color: var(--ink); letter-spacing: -0.02em; }
 .minimapa__texto span { color: var(--muted); font-size: 0.9rem; }
+.minimapa__texto a { font-size: 0.85rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; display: inline-block; }
 .minimapa__leyenda { display: grid; gap: 7px; }
 .minimapa__leyenda div { display: flex; align-items: center; gap: 9px; font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
 @media (max-width: 760px) {
@@ -572,8 +604,8 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
 .pie__lema { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-2); max-width: 34ch; line-height: 1.4; }
 .pie__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: clamp(22px, 3vw, 44px); }
 .pie__cols h4 { font-family: var(--serif); font-size: 0.92rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); font-weight: 400; margin-bottom: 14px; }
-.pie__cols li { padding: 5px 0; }
-.pie__cols a, .pie__cols span { font-size: 0.95rem; color: var(--ink-2); }
+.pie__cols li { padding: 2px 0; }
+.pie__cols a, .pie__cols span { font-size: 0.95rem; color: var(--ink-2); display: inline-block; padding: 7px 0; }
 .pie__cols a:hover { color: var(--tierra); }
 .pie__legal { margin-top: clamp(28px, 4vw, 48px); padding-top: 22px; border-top: 1px solid var(--line-soft); display: grid; gap: 14px; }
 .pie__legal p { font-size: 0.82rem; line-height: 1.65; color: var(--muted); }
@@ -612,6 +644,8 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
 
 <!-- ── Iconos ───────────────────────────────────────────────────────────── -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
@@ -635,16 +669,41 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
       <span class="nav__nombre" data-brand-name>Casa &amp; Sazón</span>
     </a>
     <nav class="nav__links" aria-label="Secciones">
-      <a href="#coleccion" class="is-activo">Ofertas</a>
       <a href="#destacados">Destacados</a>
+      <a href="#coleccion" class="is-activo">Ofertas</a>
       <a href="#galeria">Galería</a>
       <a href="#criterios">Criterios</a>
       <a href="#envios">Envíos</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn btn--oscuro btn--sm" data-affiliate href="#" target="_blank" rel="nofollow sponsored noopener">Ver la oferta</a>
+    <button class="nav__menu-btn" type="button" data-menu-abrir aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-movil">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
   </div>
 </header>
+
+<!-- ── Menú en pantallas pequeñas ───────────────────────────────────────── -->
+<div class="menu" id="menu-movil" data-menu hidden>
+  <div class="menu__cabecera">
+    <span class="nav__marca"><span class="nav__rombo"><i></i></span><span class="nav__nombre" data-brand-name>Casa &amp; Sazón</span></span>
+    <button class="nav__menu-btn" type="button" data-menu-cerrar aria-label="Cerrar el menú">
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <nav class="menu__links" aria-label="Secciones">
+    <a href="#destacados">Destacados</a>
+    <a href="#coleccion">Las 16 ofertas</a>
+    <a href="#galeria">Galería</a>
+    <a href="#criterios">Criterios</a>
+    <a href="#envios">Envíos</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="menu__pie">
+    <a class="btn btn--oscuro" data-affiliate href="#" target="_blank" rel="nofollow sponsored noopener">Comprar en Mercado Libre</a>
+    <p class="muted" style="font-size:.85rem" data-menu-precio></p>
+  </div>
+</div>
 
 <main id="top">
 
@@ -675,6 +734,18 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
     </div>
   </section>
 
+  <!-- ── Destacados: slideshow ──────────────────────────────────────────── -->
+  <section class="slideshow" id="destacados" data-slideshow hidden>
+    <div class="slideshow__stage" data-slides></div>
+    <div class="slideshow__barra">
+      <div class="slideshow__progresos" data-slide-progresos></div>
+      <div class="slideshow__flechas">
+        <button class="slideshow__flecha slideshow__flecha--prev" type="button" data-slide-prev aria-label="Anterior"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <button class="slideshow__flecha" type="button" data-slide-next aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Colección: filtros + rejilla ───────────────────────────────────── -->
   <section class="section" id="coleccion">
     <div class="container">
@@ -693,18 +764,6 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
         <span style="display:inline-flex;align-items:center;gap:8px"><i class="pieza__sello pieza__sello--cuotas"></i> Cuotas sin interés</span>
         <span style="display:inline-flex;align-items:center;gap:8px"><i class="pieza__sello pieza__sello--top"></i> Más vendido en su categoría</span>
       </p>
-    </div>
-  </section>
-
-  <!-- ── Destacados: slideshow ──────────────────────────────────────────── -->
-  <section class="slideshow" id="destacados" data-slideshow hidden>
-    <div class="slideshow__stage" data-slides></div>
-    <div class="slideshow__barra">
-      <div class="slideshow__progresos" data-slide-progresos></div>
-      <div class="slideshow__flechas">
-        <button class="slideshow__flecha slideshow__flecha--prev" type="button" data-slide-prev aria-label="Anterior"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <button class="slideshow__flecha" type="button" data-slide-next aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      </div>
     </div>
   </section>
 
@@ -730,20 +789,6 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
     </div>
   </section>
 
-  <!-- ── Manifiesto ─────────────────────────────────────────────────────── -->
-  <section class="manifiesto" id="manifiesto" data-manifiesto>
-    <div class="manifiesto__scroll" data-manifiesto-scroll>
-      <div class="manifiesto__stage">
-        <div class="checker" aria-hidden="true"></div>
-        <div class="manifiesto__inner">
-          <span class="eyebrow eyebrow--claro manifiesto__eyebrow">Para que quede claro</span>
-          <p class="manifiesto__texto" data-manifiesto-texto></p>
-          <p class="manifiesto__pista"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg> Sigue bajando</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ── Criterios ──────────────────────────────────────────────────────── -->
   <section class="section" id="criterios">
     <div class="container">
@@ -755,6 +800,20 @@ h1, h2, h3, h4 { font-weight: 300; color: var(--ink); letter-spacing: -0.045em; 
         <p class="lead muted reveal">Del mismo juego de ollas hay decenas de publicaciones. Estas son las tres cosas que miro antes de enlazar una.</p>
       </div>
       <div class="criterios reveal" data-criterios data-stagger></div>
+    </div>
+  </section>
+
+  <!-- ── Manifiesto ─────────────────────────────────────────────────────── -->
+  <section class="manifiesto" id="manifiesto" data-manifiesto>
+    <div class="manifiesto__scroll" data-manifiesto-scroll>
+      <div class="manifiesto__stage">
+        <div class="checker" aria-hidden="true"></div>
+        <div class="manifiesto__inner">
+          <span class="eyebrow eyebrow--claro manifiesto__eyebrow">Para que quede claro</span>
+          <p class="manifiesto__texto" data-manifiesto-texto></p>
+          <p class="manifiesto__pista"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg> Sigue bajando</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1074,7 +1133,7 @@ const PRODUCT_CONFIG = {
     title: "Una cocina que funciona mejor con menos aparatos.",
     text: "No es tener más cosas: es tener las que usas de verdad. Eso es lo que filtramos.",
     images: [
-      // { image: "assets/img/amb-01.jpg", caption: "Cocina de mañana" },
+      // { image: "assets/img/amb-01.webp", caption: "Cocina de mañana" },
     ],
   },
 
@@ -1343,7 +1402,7 @@ window.SHIPPING_CONFIG = SHIPPING_CONFIG;
     setText("[data-installments-label]", inst ? inst.count + " cuotas" + (inst.interestFree ? " sin interés" : "") : "");
 
     setText("[data-rating-score]", String(P.rating || "").replace(".", ","));
-    setText("[data-rating-meta]", P.soldCount ? "En estrellas, con " + P.soldCount : "Calificación en Mercado Libre");
+    setText("[data-rating-meta]", P.soldCount ? "Estrellas · " + P.soldCount : "Calificación en Mercado Libre");
 
     setText("[data-cta-price]", [money(P.price), off ? "con " + off + "% de descuento" : null, "envío gratis"]
       .filter(Boolean).join(", ") + ".");
@@ -1947,6 +2006,30 @@ window.SHIPPING_CONFIG = SHIPPING_CONFIG;
     }, true);
   }
 
+  /* ── Menú en pantallas pequeñas ───────────────────────────────────────── */
+  function initMenu() {
+    var menu = $("[data-menu]"), abrir = $("[data-menu-abrir]"), cerrar = $("[data-menu-cerrar]");
+    if (!menu || !abrir) return;
+    setText("[data-menu-precio]", P.price ? money(P.price) + " con envío gratis" : "");
+
+    function mostrar(si) {
+      if (si) {
+        menu.hidden = false;
+        requestAnimationFrame(function () { menu.classList.add("is-abierto"); });
+        document.body.style.overflow = "hidden";
+      } else {
+        menu.classList.remove("is-abierto");
+        document.body.style.overflow = "";
+        setTimeout(function () { menu.hidden = true; }, 350);
+      }
+      abrir.setAttribute("aria-expanded", si ? "true" : "false");
+    }
+    abrir.addEventListener("click", function () { mostrar(true); });
+    if (cerrar) cerrar.addEventListener("click", function () { mostrar(false); });
+    $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { mostrar(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) mostrar(false); });
+  }
+
   /* ── Movimiento ───────────────────────────────────────────────────────── */
   function initMotion() {
     var nav = $("[data-nav]"), bar = $("[data-progress]"), sticky = $("[data-sticky-buy]"), fab = $("[data-share-fab]");
@@ -2074,6 +2157,7 @@ window.SHIPPING_CONFIG = SHIPPING_CONFIG;
     initShare();
     initMap();
     initMiniMapa();
+    initMenu();
     initMotion();
     document.documentElement.classList.add("is-ready");
   }

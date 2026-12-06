@@ -74,7 +74,7 @@
     setText("[data-installments-label]", inst ? inst.count + " cuotas" + (inst.interestFree ? " sin interés" : "") : "");
 
     setText("[data-rating-score]", String(P.rating || "").replace(".", ","));
-    setText("[data-rating-meta]", P.soldCount ? "En estrellas, con " + P.soldCount : "Calificación en Mercado Libre");
+    setText("[data-rating-meta]", P.soldCount ? "Estrellas · " + P.soldCount : "Calificación en Mercado Libre");
 
     setText("[data-cta-price]", [money(P.price), off ? "con " + off + "% de descuento" : null, "envío gratis"]
       .filter(Boolean).join(", ") + ".");
@@ -678,6 +678,30 @@
     }, true);
   }
 
+  /* ── Menú en pantallas pequeñas ───────────────────────────────────────── */
+  function initMenu() {
+    var menu = $("[data-menu]"), abrir = $("[data-menu-abrir]"), cerrar = $("[data-menu-cerrar]");
+    if (!menu || !abrir) return;
+    setText("[data-menu-precio]", P.price ? money(P.price) + " con envío gratis" : "");
+
+    function mostrar(si) {
+      if (si) {
+        menu.hidden = false;
+        requestAnimationFrame(function () { menu.classList.add("is-abierto"); });
+        document.body.style.overflow = "hidden";
+      } else {
+        menu.classList.remove("is-abierto");
+        document.body.style.overflow = "";
+        setTimeout(function () { menu.hidden = true; }, 350);
+      }
+      abrir.setAttribute("aria-expanded", si ? "true" : "false");
+    }
+    abrir.addEventListener("click", function () { mostrar(true); });
+    if (cerrar) cerrar.addEventListener("click", function () { mostrar(false); });
+    $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { mostrar(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) mostrar(false); });
+  }
+
   /* ── Movimiento ───────────────────────────────────────────────────────── */
   function initMotion() {
     var nav = $("[data-nav]"), bar = $("[data-progress]"), sticky = $("[data-sticky-buy]"), fab = $("[data-share-fab]");
@@ -805,6 +829,7 @@
     initShare();
     initMap();
     initMiniMapa();
+    initMenu();
     initMotion();
     document.documentElement.classList.add("is-ready");
   }

@@ -264,31 +264,31 @@ def make(path, glyph, w=1200, h=1200, palette="cream", scale=0.52, shift=(0.0, 0
     img.paste(Image.new("RGB", (w, h), (150, 142, 130)), (0, int(min(w, h) * 0.012)),
               soft.split()[3].point(lambda p: int(p * 0.22)))
     img.paste(Image.new("RGB", (w, h), INK), (0, 0), gl.split()[3].point(lambda p: int(p * 0.92)))
-    img.save(os.path.join(OUT, path), quality=quality, optimize=True, progressive=True)
+    img.save(os.path.join(OUT, path), "WEBP", quality=quality, method=6)
     print("·", path, f"{w}×{h}")
 
 
 JOBS = [
-    ("hero-product.jpg",   "airfryer", 1200, 1200, "cream", 0.54, (0, -0.02)),
-    ("gallery-01.jpg",     "airfryer", 1100, 1375, "sand",  0.56, (0, 0.0)),
-    ("gallery-02.jpg",     "basket",   1100, 1375, "stone", 0.62, (0, 0.0)),
-    ("gallery-03.jpg",     "airfryer", 1100, 1375, "olive", 0.42, (0.06, 0.04)),
-    ("gallery-04.jpg",     "pan",      1100, 1375, "clay",  0.52, (-0.06, 0.0)),
-    ("gallery-05.jpg",     "pot",      1100, 1375, "cream", 0.5,  (0, 0.0)),
-    ("gallery-06.jpg",     "airfryer", 1100, 1375, "blue",  0.5,  (0, 0.02)),
-    ("cat-01.jpg",       "pot", 900, 900, "sand", 0.54, (0, 0)),
-    ("cat-02.jpg",       "pan", 900, 900, "stone", 0.54, (0, 0)),
-    ("cat-03.jpg",       "pot", 900, 900, "clay", 0.54, (0, 0)),
-    ("cat-04.jpg",       "pot", 900, 900, "cream", 0.54, (0, 0)),
-    ("cat-05.jpg",       "pan", 900, 900, "olive", 0.54, (0, 0)),
-    ("cat-06.jpg",       "pot", 900, 900, "stone", 0.54, (0, 0)),
-    ("cat-07.jpg",       "pot", 900, 900, "sand", 0.54, (0, 0)),
-    ("cat-08.jpg",       "pan", 900, 900, "clay", 0.54, (0, 0)),
-    ("cat-09.jpg",       "pot", 900, 900, "cream", 0.54, (0, 0)),
-    ("cat-10.jpg",       "pan", 900, 900, "blue", 0.54, (0, 0)),
-    ("cat-11.jpg",       "pot", 900, 900, "olive", 0.54, (0, 0)),
-    ("cat-12.jpg",       "pan", 900, 900, "stone", 0.54, (0, 0)),
-    ("og-image.jpg",       "airfryer", 1200, 630,  "cream", 0.72, (0, -0.02)),
+    ("hero-product.webp",   "airfryer", 1200, 1200, "cream", 0.54, (0, -0.02)),
+    ("gallery-01.webp",     "airfryer", 1100, 1375, "sand",  0.56, (0, 0.0)),
+    ("gallery-02.webp",     "basket",   1100, 1375, "stone", 0.62, (0, 0.0)),
+    ("gallery-03.webp",     "airfryer", 1100, 1375, "olive", 0.42, (0.06, 0.04)),
+    ("gallery-04.webp",     "pan",      1100, 1375, "clay",  0.52, (-0.06, 0.0)),
+    ("gallery-05.webp",     "pot",      1100, 1375, "cream", 0.5,  (0, 0.0)),
+    ("gallery-06.webp",     "airfryer", 1100, 1375, "blue",  0.5,  (0, 0.02)),
+    ("cat-01.webp",       "pot", 900, 900, "sand", 0.54, (0, 0)),
+    ("cat-02.webp",       "pan", 900, 900, "stone", 0.54, (0, 0)),
+    ("cat-03.webp",       "pot", 900, 900, "clay", 0.54, (0, 0)),
+    ("cat-04.webp",       "pot", 900, 900, "cream", 0.54, (0, 0)),
+    ("cat-05.webp",       "pan", 900, 900, "olive", 0.54, (0, 0)),
+    ("cat-06.webp",       "pot", 900, 900, "stone", 0.54, (0, 0)),
+    ("cat-07.webp",       "pot", 900, 900, "sand", 0.54, (0, 0)),
+    ("cat-08.webp",       "pan", 900, 900, "clay", 0.54, (0, 0)),
+    ("cat-09.webp",       "pot", 900, 900, "cream", 0.54, (0, 0)),
+    ("cat-10.webp",       "pan", 900, 900, "blue", 0.54, (0, 0)),
+    ("cat-11.webp",       "pot", 900, 900, "olive", 0.54, (0, 0)),
+    ("cat-12.webp",       "pan", 900, 900, "stone", 0.54, (0, 0)),
+    ("og-image.webp",       "airfryer", 1200, 630,  "cream", 0.72, (0, -0.02)),
 ]
 
 if __name__ == "__main__":

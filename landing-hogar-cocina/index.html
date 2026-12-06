@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ofertas de cocina en Mercado Libre">
 <meta property="og:description" content="Juego de ollas Universal de 11 piezas con 39% de descuento y envío gratis, más otras 15 baterías de cocina revisadas.">
-<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image" content="assets/img/og-image.webp">
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1714'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23a86e3f' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-product.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-product.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -29,6 +29,8 @@
 
 <!-- ── Iconos ───────────────────────────────────────────────────────────── -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
@@ -52,16 +54,41 @@
       <span class="nav__nombre" data-brand-name>Casa &amp; Sazón</span>
     </a>
     <nav class="nav__links" aria-label="Secciones">
-      <a href="#coleccion" class="is-activo">Ofertas</a>
       <a href="#destacados">Destacados</a>
+      <a href="#coleccion" class="is-activo">Ofertas</a>
       <a href="#galeria">Galería</a>
       <a href="#criterios">Criterios</a>
       <a href="#envios">Envíos</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="btn btn--oscuro btn--sm" data-affiliate href="#" target="_blank" rel="nofollow sponsored noopener">Ver la oferta</a>
+    <button class="nav__menu-btn" type="button" data-menu-abrir aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu-movil">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
   </div>
 </header>
+
+<!-- ── Menú en pantallas pequeñas ───────────────────────────────────────── -->
+<div class="menu" id="menu-movil" data-menu hidden>
+  <div class="menu__cabecera">
+    <span class="nav__marca"><span class="nav__rombo"><i></i></span><span class="nav__nombre" data-brand-name>Casa &amp; Sazón</span></span>
+    <button class="nav__menu-btn" type="button" data-menu-cerrar aria-label="Cerrar el menú">
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <nav class="menu__links" aria-label="Secciones">
+    <a href="#destacados">Destacados</a>
+    <a href="#coleccion">Las 16 ofertas</a>
+    <a href="#galeria">Galería</a>
+    <a href="#criterios">Criterios</a>
+    <a href="#envios">Envíos</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="menu__pie">
+    <a class="btn btn--oscuro" data-affiliate href="#" target="_blank" rel="nofollow sponsored noopener">Comprar en Mercado Libre</a>
+    <p class="muted" style="font-size:.85rem" data-menu-precio></p>
+  </div>
+</div>
 
 <main id="top">
 
@@ -80,7 +107,7 @@
       </div>
 
       <div class="portada__foto reveal">
-        <img data-product-image src="assets/img/hero-product.jpg" alt="Juego de ollas" width="1200" height="1200" fetchpriority="high" data-parallax="0.05">
+        <img data-product-image src="assets/img/hero-product.webp" alt="Juego de ollas" width="1200" height="1200" fetchpriority="high" data-parallax="0.05">
       </div>
 
       <div class="portada__datos reveal" data-stagger>
@@ -88,6 +115,18 @@
         <div class="dato"><b data-installments-amount></b><span data-installments-label></span></div>
         <div class="dato"><b data-rating-score></b><span data-rating-meta></span></div>
         <div class="dato"><b>Gratis</b><span>Envío a todo el país</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Destacados: slideshow ──────────────────────────────────────────── -->
+  <section class="slideshow" id="destacados" data-slideshow hidden>
+    <div class="slideshow__stage" data-slides></div>
+    <div class="slideshow__barra">
+      <div class="slideshow__progresos" data-slide-progresos></div>
+      <div class="slideshow__flechas">
+        <button class="slideshow__flecha slideshow__flecha--prev" type="button" data-slide-prev aria-label="Anterior"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <button class="slideshow__flecha" type="button" data-slide-next aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
       </div>
     </div>
   </section>
@@ -113,18 +152,6 @@
     </div>
   </section>
 
-  <!-- ── Destacados: slideshow ──────────────────────────────────────────── -->
-  <section class="slideshow" id="destacados" data-slideshow hidden>
-    <div class="slideshow__stage" data-slides></div>
-    <div class="slideshow__barra">
-      <div class="slideshow__progresos" data-slide-progresos></div>
-      <div class="slideshow__flechas">
-        <button class="slideshow__flecha slideshow__flecha--prev" type="button" data-slide-prev aria-label="Anterior"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <button class="slideshow__flecha" type="button" data-slide-next aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-      </div>
-    </div>
-  </section>
-
   <!-- ── Galería con scroll ─────────────────────────────────────────────── -->
   <section class="gallery" id="galeria" data-gallery>
     <div class="gallery__scroll" data-gallery-scroll>
@@ -147,20 +174,6 @@
     </div>
   </section>
 
-  <!-- ── Manifiesto ─────────────────────────────────────────────────────── -->
-  <section class="manifiesto" id="manifiesto" data-manifiesto>
-    <div class="manifiesto__scroll" data-manifiesto-scroll>
-      <div class="manifiesto__stage">
-        <div class="checker" aria-hidden="true"></div>
-        <div class="manifiesto__inner">
-          <span class="eyebrow eyebrow--claro manifiesto__eyebrow">Para que quede claro</span>
-          <p class="manifiesto__texto" data-manifiesto-texto></p>
-          <p class="manifiesto__pista"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg> Sigue bajando</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ── Criterios ──────────────────────────────────────────────────────── -->
   <section class="section" id="criterios">
     <div class="container">
@@ -172,6 +185,20 @@
         <p class="lead muted reveal">Del mismo juego de ollas hay decenas de publicaciones. Estas son las tres cosas que miro antes de enlazar una.</p>
       </div>
       <div class="criterios reveal" data-criterios data-stagger></div>
+    </div>
+  </section>
+
+  <!-- ── Manifiesto ─────────────────────────────────────────────────────── -->
+  <section class="manifiesto" id="manifiesto" data-manifiesto>
+    <div class="manifiesto__scroll" data-manifiesto-scroll>
+      <div class="manifiesto__stage">
+        <div class="checker" aria-hidden="true"></div>
+        <div class="manifiesto__inner">
+          <span class="eyebrow eyebrow--claro manifiesto__eyebrow">Para que quede claro</span>
+          <p class="manifiesto__texto" data-manifiesto-texto></p>
+          <p class="manifiesto__pista"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg> Sigue bajando</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -242,7 +269,7 @@
           </div>
         </div>
         <div class="cierre__foto">
-          <img data-cierre-foto src="assets/img/gallery-03.jpg" alt="Batería de cocina sobre un mesón" loading="lazy" decoding="async">
+          <img data-cierre-foto src="assets/img/gallery-03.webp" alt="Batería de cocina sobre un mesón" loading="lazy" decoding="async">
         </div>
       </div>
     </div>

@@ -50,21 +50,21 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
 
 # ranura -> (archivo, ancho, alto)
 FORMATOS = {
-    "hero": ("hero-product.jpg", 1200, 1200),
-    "og":   ("og-image.jpg", 1200, 630),
+    "hero": ("hero-product.webp", 1200, 1200),
+    "og":   ("og-image.webp", 1200, 630),
 }
 for i in range(1, 7):
-    FORMATOS[f"gallery-0{i}"] = (f"gallery-0{i}.jpg", 1100, 1375)
-FORMATOS["amb-01"] = ("amb-01.jpg", 1600, 1200)
-FORMATOS["amb-02"] = ("amb-02.jpg", 1200, 1600)
-FORMATOS["amb-03"] = ("amb-03.jpg", 1200, 1600)
+    FORMATOS[f"gallery-0{i}"] = (f"gallery-0{i}.webp", 1100, 1375)
+FORMATOS["amb-01"] = ("amb-01.webp", 1600, 1200)
+FORMATOS["amb-02"] = ("amb-02.webp", 1200, 1600)
+FORMATOS["amb-03"] = ("amb-03.webp", 1200, 1600)
 
 
 def formato_de(ranura):
     if ranura in FORMATOS:
         return FORMATOS[ranura]
     if ranura.startswith("cat-") and len(ranura) > 4:
-        return (f"{ranura}.jpg", 900, 900)
+        return (f"{ranura}.webp", 900, 900)
     return None
 
 
@@ -133,8 +133,7 @@ def main(argumentos):
             img = abrir(origen)
             medida = f"{img.width}x{img.height}"
             salida = os.path.join(DESTINO, archivo)
-            encajar(img, ancho, alto).save(
-                salida, "JPEG", quality=86, optimize=True, progressive=True)
+            encajar(img, ancho, alto).save(salida, "WEBP", quality=80, method=6)
             kb = os.path.getsize(salida) // 1024
             print(f"✓ {ranura:<12} {medida:>11} → assets/img/{archivo}  ({ancho}x{alto}, {kb} KB)")
         except Exception as e:
