@@ -212,15 +212,15 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
 .nav__name { display: grid; line-height: 1.1; }
 .nav__name b { font-size: 0.95rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
 .nav__name span { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.nav__links { display: flex; align-items: center; gap: 26px; }
-.nav__links a { font-size: 0.88rem; font-weight: 500; color: var(--ink-soft); position: relative; }
+.nav__links { display: flex; align-items: center; gap: 20px; }
+.nav__links a { font-size: 0.85rem; font-weight: 500; color: var(--ink-soft); position: relative; white-space: nowrap; }
 .nav__links a::after {
   content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0; background: var(--ink);
   transition: width 0.4s var(--ease);
 }
 .nav__links a:hover::after { width: 100%; }
 .nav__cta { display: flex; align-items: center; gap: 10px; }
-@media (max-width: 920px) { .nav__links { display: none; } }
+@media (max-width: 1140px) { .nav__links { display: none; } }
 @media (max-width: 560px) { .nav__cta .btn span { display: none; } .nav__cta .btn { padding: 13px 16px; } }
 
 /* ── Hero ───────────────────────────────────────────────────────────────── */
@@ -401,6 +401,164 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
   .ambience__grid[data-count="3"] > :first-child { grid-column: span 1; }
   .ambience__grid[data-count="1"] .ambience__item,
   .ambience__grid[data-count="3"] > :not(:first-child) .ambience__item { aspect-ratio: 4 / 3; }
+}
+
+/* ── Patrón de damero animado (inspirado en motionpatterns/checkerboard) ── */
+/* Dos colores, cuadros de tamaño configurable, desplazamiento lento y
+   desvanecido en los bordes. Todo con CSS: no cuesta nada de JavaScript. */
+.checker {
+  position: absolute; inset: -10% -5%; z-index: 0; pointer-events: none;
+  --cuadro: 76px;
+  --tinta-a: rgba(247, 244, 238, 0.045);
+  --tinta-b: rgba(182, 74, 34, 0.085);
+  background-image: repeating-conic-gradient(var(--tinta-a) 0% 25%, var(--tinta-b) 0% 50%);
+  background-size: calc(var(--cuadro) * 2) calc(var(--cuadro) * 2);
+  animation: checker-slide 34s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 50%, #000 32%, transparent 76%);
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 50%, #000 32%, transparent 76%);
+}
+@keyframes checker-slide {
+  to { background-position: calc(var(--cuadro) * 2) calc(var(--cuadro) * 2); }
+}
+@media (max-width: 760px) { .checker { --cuadro: 48px; } }
+
+/* ── Texto que se revela con el scroll (text-reveal-scroll) ─────────────── */
+.manifiesto { background: var(--ink); position: relative; }
+.manifiesto__scroll { position: relative; height: 240vh; }
+.manifiesto__stage {
+  position: sticky; top: 0; min-height: 100vh; min-height: 100svh;
+  display: grid; align-content: center; overflow: hidden;
+  padding-block: 96px clamp(28px, 5vh, 56px);
+}
+.manifiesto__inner {
+  position: relative; z-index: 2;
+  width: 100%; max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto; padding-inline: var(--gutter);
+}
+.manifiesto__eyebrow { color: rgba(247, 244, 238, 0.42); margin-bottom: 26px; }
+.manifiesto__eyebrow::before { background: rgba(247, 244, 238, 0.3); }
+.manifiesto__texto {
+  font-family: var(--sans);
+  font-size: clamp(1.2rem, 2.5vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.34;
+  letter-spacing: -0.024em;
+  max-width: 30ch;
+}
+.manifiesto__texto .w {
+  color: rgba(247, 244, 238, 0.16);
+  transition: color 0.18s linear;
+}
+.manifiesto__texto .w.on { color: var(--cream); }
+.manifiesto__texto .w.acento.on { color: #e8835c; }
+.manifiesto__pista {
+  margin-top: 34px; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(247, 244, 238, 0.32); display: flex; align-items: center; gap: 10px;
+}
+.manifiesto__pista svg { width: 15px; height: 15px; }
+@media (max-width: 760px) { .manifiesto__texto { max-width: 100%; } }
+
+/* ── Slideshow a sangre completa (inspirado en Omni Slideshow) ──────────── */
+.slideshow { position: relative; background: var(--ink); overflow: hidden; }
+.slideshow__stage {
+  position: relative; height: clamp(460px, 76vh, 760px); overflow: hidden;
+  touch-action: pan-y;
+}
+.slide {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden;
+  transition: opacity 0.9s var(--ease), visibility 0.9s;
+}
+.slide.is-activa { opacity: 1; visibility: visible; z-index: 2; }
+.slide.is-saliendo { opacity: 1; visibility: visible; z-index: 1; }
+.slide__media { position: absolute; inset: 0; overflow: hidden; }
+.slide__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.08); will-change: transform;
+}
+.slide.is-activa .slide__media img { animation: slide-parallax 7s var(--ease) forwards; }
+@keyframes slide-parallax { to { transform: scale(1.0) translate3d(0, -1.5%, 0); } }
+.slide__media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(20, 19, 17, 0.92) 0%, rgba(20, 19, 17, 0.62) 42%, rgba(20, 19, 17, 0.25) 100%);
+}
+.slide__body {
+  position: relative; z-index: 2; height: 100%;
+  display: grid; align-content: center; gap: 16px; justify-items: start;
+  width: 100%; max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto; padding: 92px var(--gutter) clamp(78px, 11vh, 108px);
+}
+.slide__tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.slide__tag {
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.02em;
+  padding: 5px 11px; border-radius: var(--r-pill);
+  background: rgba(247, 244, 238, 0.12); color: var(--cream);
+  border: 1px solid rgba(247, 244, 238, 0.18); backdrop-filter: blur(6px);
+}
+.slide__titulo {
+  font-family: var(--serif); color: var(--cream);
+  font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1; letter-spacing: -0.03em;
+  max-width: 17ch;
+}
+.slide__texto { color: rgba(247, 244, 238, 0.76); max-width: 46ch; font-size: clamp(0.92rem, 1.1vw, 1.05rem); }
+.slide__precio { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.slide__precio b { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--cream); line-height: 1; }
+.slide__precio s { color: rgba(247, 244, 238, 0.5); font-size: 0.92rem; }
+.slide__precio em {
+  font-style: normal; font-size: 0.76rem; font-weight: 700; padding: 5px 10px;
+  border-radius: var(--r-xs); background: var(--ml-green); color: #fff;
+}
+
+.slideshow__barra {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto; padding: 0 var(--gutter) clamp(22px, 3.4vh, 34px);
+}
+.slideshow__progresos { display: flex; gap: 9px; flex: 1; }
+.slideshow__p {
+  position: relative; flex: 1; height: 3px; border-radius: 3px; padding: 0;
+  background: rgba(247, 244, 238, 0.2); overflow: hidden; cursor: pointer;
+}
+.slideshow__p i {
+  position: absolute; inset: 0; display: block; background: var(--cream);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+.slideshow__p.is-hecha i { transform: scaleX(1); }
+.slideshow__flechas { display: flex; gap: 8px; }
+.slideshow__flecha {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid rgba(247, 244, 238, 0.26); color: var(--cream);
+  background: rgba(247, 244, 238, 0.06); transition: background-color 0.3s, transform 0.4s var(--ease);
+}
+.slideshow__flecha:hover { background: rgba(247, 244, 238, 0.18); transform: scale(1.06); }
+.slideshow__flecha svg { width: 16px; height: 16px; }
+.slideshow__flecha--prev svg { transform: rotate(180deg); }
+@media (max-width: 620px) {
+  .slideshow__flechas { display: none; }
+  .slide__body { padding-bottom: 92px; }
+}
+
+/* ── Mini mapa ──────────────────────────────────────────────────────────── */
+.minimapa {
+  display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center;
+  padding: 14px 20px 14px 14px; border-radius: var(--r-l);
+  background: rgba(247, 244, 238, 0.06); border: 1px solid rgba(247, 244, 238, 0.16);
+  backdrop-filter: blur(8px); text-align: left; max-width: 440px;
+}
+.minimapa__lienzo {
+  width: 108px; height: 108px; border-radius: var(--r-m); overflow: hidden;
+  background: var(--cream-2); position: relative; flex: none;
+}
+#mini-map { position: absolute; inset: 0; }
+.minimapa__lienzo .leaflet-container { background: #e9e6df !important; }
+.minimapa__texto { display: grid; gap: 3px; }
+.minimapa__texto b { color: var(--cream); font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.minimapa__texto span { color: rgba(247, 244, 238, 0.66); font-size: 0.85rem; line-height: 1.45; }
+.minimapa__texto a { color: var(--cream); font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
+.minimapa__texto a:hover { color: #fff; }
+@media (max-width: 480px) {
+  .minimapa { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 16px; }
+  .minimapa__lienzo { width: 100%; height: 130px; }
 }
 
 /* ── Por qué comprarnos (tarjetas apiladas) ─────────────────────────────── */
@@ -696,6 +854,7 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
   <symbol id="i-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.8 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2 6.2 20.4l1.3-6.5L2.6 9.4l6.6-.8 2.8-6Z"/></symbol>
   <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
@@ -720,9 +879,10 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
     </a>
     <nav class="nav__links" aria-label="Secciones">
       <a href="#producto">El producto</a>
+      <a href="#destacados">Destacados</a>
       <a href="#galeria">Galería</a>
-      <a href="#por-que">Por qué nosotros</a>
-      <a href="#catalogo">Más productos</a>
+      <a href="#por-que">Por qué</a>
+      <a href="#catalogo">Catálogo</a>
       <a href="#cobertura">Cobertura</a>
     </nav>
     <div class="nav__cta">
@@ -797,6 +957,22 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
     <div class="marquee__track" data-marquee></div>
   </div>
 
+  <!-- ── Destacados: slideshow a sangre completa ────────────────────────── -->
+  <section class="slideshow" id="destacados" data-slideshow hidden>
+    <div class="slideshow__stage" data-slides></div>
+    <div class="slideshow__barra">
+      <div class="slideshow__progresos" data-slide-progresos></div>
+      <div class="slideshow__flechas">
+        <button class="slideshow__flecha slideshow__flecha--prev" type="button" data-slide-prev aria-label="Anterior">
+          <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="slideshow__flecha" type="button" data-slide-next aria-label="Siguiente">
+          <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Beneficios ─────────────────────────────────────────────────────── -->
   <section class="section" id="beneficios">
     <div class="container">
@@ -842,6 +1018,23 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
           <div class="gallery__thumbs" data-gallery-thumbs tabindex="0" role="group" aria-label="Miniaturas de la galería"></div>
         </div>
         <div class="gallery__progress" aria-hidden="true"><i data-gallery-progress></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Manifiesto: texto que se revela con el scroll ──────────────────── -->
+  <section class="manifiesto" id="manifiesto" data-manifiesto>
+    <div class="manifiesto__scroll" data-manifiesto-scroll>
+      <div class="manifiesto__stage">
+        <div class="checker" aria-hidden="true"></div>
+        <div class="manifiesto__inner">
+          <span class="eyebrow manifiesto__eyebrow">Cómo trabajamos</span>
+          <p class="manifiesto__texto" data-manifiesto-texto></p>
+          <p class="manifiesto__pista">
+            <svg aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            Sigue bajando
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -951,6 +1144,7 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
 
   <!-- ── CTA final + compartir ──────────────────────────────────────────── -->
   <section class="section cta-final bg-ink">
+    <div class="checker" aria-hidden="true"></div>
     <div class="cta-final__glow" aria-hidden="true"></div>
     <div class="container">
       <div class="cta-final__inner">
@@ -962,6 +1156,15 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
           <svg aria-hidden="true"><use href="#i-cart"/></svg>
           Comprar ahora en Mercado Libre
         </a>
+        <div class="minimapa reveal" data-minimapa>
+          <div class="minimapa__lienzo"><div id="mini-map" aria-hidden="true"></div></div>
+          <div class="minimapa__texto">
+            <b data-minimapa-titulo>Envío a todo el país</b>
+            <span data-minimapa-detalle>26 ciudades con cobertura</span>
+            <a href="#cobertura" data-minimapa-enlace>Ver el mapa completo</a>
+          </div>
+        </div>
+
         <div class="share reveal" style="justify-items:center;margin-top:12px">
           <span class="eyebrow" style="color:rgba(247,244,238,.45)">Comparte la oferta</span>
           <div class="share__row" data-share-row></div>
@@ -987,8 +1190,8 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 400; letter-spacing: -0.02em; l
         <ul>
           <li><a href="#producto">El producto</a></li>
           <li><a href="#galeria">Galería</a></li>
-          <li><a href="#por-que">Por qué nosotros</a></li>
-          <li><a href="#catalogo">Más productos</a></li>
+          <li><a href="#por-que">Por qué</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
           <li><a href="#cobertura">Cobertura de envíos</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
         </ul>
@@ -1160,6 +1363,31 @@ const PRODUCT_CONFIG = {
       caption: "Juego completo de Imusa Home & Cook. 26% de descuento, 3 cuotas de $93.300 sin interés, envío gratis.",
       image: "https://http2.mlstatic.com/D_Q_NP_2X_797072-MLA99439718316_112025-F.webp" },
   ],
+
+  /* ── SLIDESHOW DE DESTACADOS ────────────────────────────────────────────── */
+  /* Carrusel a pantalla completa con autoplay, barra de progreso por
+     diapositiva, flechas y arrastre.
+     Si `items` está vacío usa los productos del catálogo que tengan su propio
+     enlace de afiliado (el campo `url`), que son los que más conviene destacar.
+     Pon `enabled: false` para quitar la sección. */
+  slideshow: {
+    enabled: true,
+    autoplay: true,
+    autoplayMs: 5200,   // milisegundos por diapositiva
+    items: [],          // vacío = los del catálogo con enlace propio
+  },
+
+  /* ── MANIFIESTO (texto que se ilumina al hacer scroll) ──────────────────── */
+  /* Las palabras de `acentos` salen en color cuando se encienden.
+     Déjalo en texto: "" y la sección desaparece. */
+  manifiesto: {
+    texto:
+      "No vendemos ollas. Revisamos cientos de publicaciones de Mercado Libre, " +
+      "descartamos las que no tienen tienda oficial ni ventas que las respalden, " +
+      "y te dejamos el enlace de la que sí. Compras en Mercado Libre, al mismo " +
+      "precio, con la misma garantía. Nuestro trabajo es que no pierdas la tarde eligiendo.",
+    acentos: ["tienda", "oficial", "mismo", "precio", "misma", "garantía"],
+  },
 
   /* ── AMBIENTE (opcional) ────────────────────────────────────────────────── */
   /* Imágenes de ambiente de cocina para dar acabado visual a la página.
@@ -2104,6 +2332,213 @@ window.SHIPPING_CONFIG = SHIPPING_CONFIG;
     }
   }
 
+  /* ── Slideshow de destacados (inspirado en Omni Slideshow) ────────────── */
+  /* A sangre completa, con parallax, autoplay con barra de progreso por
+     diapositiva, flechas y arrastre. Cada slide lleva su propio enlace. */
+  function initSlideshow() {
+    var section = $("[data-slideshow]");
+    if (!section) return;
+
+    var cfg = CFG.slideshow || {};
+    var items = (cfg.items && cfg.items.length)
+      ? cfg.items
+      : (CFG.catalog || []).filter(function (c) { return c.url && String(c.url).trim(); });
+    if (cfg.enabled === false || items.length < 2) { section.remove(); return; }
+
+    section.hidden = false;
+    var stage = $("[data-slides]", section);
+    var barra = $("[data-slide-progresos]", section);
+    var duracion = Math.max(2500, cfg.autoplayMs || 5200);
+
+    stage.innerHTML = items.map(function (it, i) {
+      var off = it.discount != null ? it.discount
+        : (it.listPrice && it.price ? Math.round((1 - it.price / it.listPrice) * 100) : 0);
+      return '<a class="slide" href="' + esc(affiliate(it.url)) + '" target="_blank" rel="nofollow sponsored noopener"' +
+        ' aria-hidden="' + (i ? "true" : "false") + '" tabindex="' + (i ? -1 : 0) + '">' +
+        '<div class="slide__media"><img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" ' +
+        (i ? 'loading="lazy" ' : "") + 'decoding="async"></div>' +
+        '<div class="slide__body">' +
+        '<div class="slide__tags">' + (it.tags || []).slice(0, 3).map(function (t) {
+          return '<span class="slide__tag">' + esc(t) + "</span>";
+        }).join("") + "</div>" +
+        '<h2 class="slide__titulo">' + esc(it.name) + "</h2>" +
+        '<p class="slide__texto">' + esc(it.description || "") + "</p>" +
+        '<div class="slide__precio"><b>' + money(it.price) + "</b>" +
+        (it.listPrice ? "<s>" + money(it.listPrice) + "</s>" : "") +
+        (off > 0 ? "<em>" + off + "% OFF</em>" : "") + "</div>" +
+        '<span class="btn btn--light" style="margin-top:6px">' + icon("cart") + "Ver esta oferta</span>" +
+        "</div></a>";
+    }).join("");
+
+    barra.innerHTML = items.map(function (it, i) {
+      return '<button class="slideshow__p" type="button" data-ir="' + i + '" aria-label="Ir a ' + esc(it.name) + '"><i></i></button>';
+    }).join("");
+
+    var slides = $$(".slide", stage);
+    var pistas = $$(".slideshow__p i", barra);
+    var actual = 0, temporizador = 0, inicio = 0, raf = 0, pausado = false;
+
+    function pintar(indice) {
+      slides.forEach(function (s, i) {
+        var activa = i === indice;
+        s.classList.toggle("is-activa", activa);
+        s.setAttribute("aria-hidden", activa ? "false" : "true");
+        s.setAttribute("tabindex", activa ? "0" : "-1");
+      });
+      $$(".slideshow__p", barra).forEach(function (p, i) {
+        p.classList.toggle("is-hecha", i < indice);
+        if (i !== indice) pistas[i].style.transform = i < indice ? "scaleX(1)" : "scaleX(0)";
+      });
+      actual = indice;
+    }
+
+    function ir(indice, manual) {
+      pintar((indice + items.length) % items.length);
+      reiniciar(manual);
+    }
+
+    function tick() {
+      if (!pausado) {
+        var t = clamp((Date.now() - inicio) / duracion, 0, 1);
+        pistas[actual].style.transform = "scaleX(" + t + ")";
+        if (t >= 1) return ir(actual + 1);
+      } else {
+        inicio = Date.now() - (parseFloat(pistas[actual].dataset.t || 0) * duracion);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function reiniciar() {
+      inicio = Date.now();
+      cancelAnimationFrame(raf);
+      if (!REDUCED && cfg.autoplay !== false) raf = requestAnimationFrame(tick);
+    }
+
+    pintar(0);
+    reiniciar();
+
+    section.addEventListener("mouseenter", function () { pausado = true; });
+    section.addEventListener("mouseleave", function () { pausado = false; inicio = Date.now() - (parseFloat(pistas[actual].style.transform.replace(/[^\d.]/g, "")) || 0) * duracion; });
+    $("[data-slide-next]", section).addEventListener("click", function () { ir(actual + 1, true); });
+    $("[data-slide-prev]", section).addEventListener("click", function () { ir(actual - 1, true); });
+    barra.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ir]");
+      if (b) ir(+b.dataset.ir, true);
+    });
+
+    /* Arrastre lateral en móvil y escritorio */
+    var x0 = null, arrastrado = false;
+    stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; arrastrado = false; });
+    stage.addEventListener("pointermove", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0;
+      if (Math.abs(dx) > 60 && !arrastrado) {
+        arrastrado = true;
+        ir(actual + (dx < 0 ? 1 : -1), true);
+      }
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      stage.addEventListener(ev, function () { x0 = null; });
+    });
+    stage.addEventListener("click", function (e) { if (arrastrado) e.preventDefault(); });
+
+    /* No gastar CPU con la sección fuera de pantalla */
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        pausado = !es[0].isIntersecting;
+      }, { threshold: 0 }).observe(section);
+    }
+  }
+
+  /* ── Manifiesto: el texto se ilumina palabra a palabra con el scroll ───── */
+  function initManifiesto() {
+    var section = $("[data-manifiesto]");
+    var scroller = $("[data-manifiesto-scroll]");
+    var host = $("[data-manifiesto-texto]");
+    var m = CFG.manifiesto || {};
+    if (!section || !host || !m.texto) { if (section) section.remove(); return; }
+
+    var acentos = (m.acentos || []).map(function (p) { return p.toLowerCase(); });
+    var palabras = String(m.texto).trim().split(/\s+/);
+    host.innerHTML = palabras.map(function (p) {
+      var limpia = p.toLowerCase().replace(/[.,;:¿?¡!"'()]/g, "");
+      return '<span class="w' + (acentos.indexOf(limpia) > -1 ? " acento" : "") + '">' + esc(p) + "</span>";
+    }).join(" ");
+    var ws = $$(".w", host);
+
+    /* Sin animación: el texto se lee entero y la sección no ocupa dos pantallas */
+    if (REDUCED) {
+      ws.forEach(function (w) { w.classList.add("on"); });
+      scroller.style.height = "auto";
+      $(".manifiesto__stage", scroller).style.minHeight = "0";
+      var pista = $(".manifiesto__pista", section);
+      if (pista) pista.remove();
+      return;
+    }
+
+    function pintar() {
+      var rect = scroller.getBoundingClientRect();
+      var stage = $(".manifiesto__stage", scroller);
+      var recorrido = scroller.offsetHeight - stage.offsetHeight;
+      var p = clamp(-rect.top / (recorrido > 0 ? recorrido : 1), 0, 1);
+      /* El texto termina de encenderse al 85% para que se lea completo */
+      var frente = (p / 0.85) * ws.length;
+      ws.forEach(function (w, i) { w.classList.toggle("on", i < frente); });
+    }
+
+    (function bucle() {
+      var r = section.getBoundingClientRect();
+      if (r.bottom > -100 && r.top < window.innerHeight + 100) pintar();
+      requestAnimationFrame(bucle);
+    })();
+  }
+
+  /* ── Mini mapa del CTA final ──────────────────────────────────────────── */
+  function initMiniMapa() {
+    var caja = $("[data-minimapa]");
+    if (!caja) return;
+    var ciudades = SHIP.cities || [];
+    var full = ciudades.filter(function (c) { return c.type === "full"; });
+
+    setText("[data-minimapa-titulo]", "Envío a todo " + (SHIP.country || "el país"));
+    setText("[data-minimapa-detalle]",
+      ciudades.length + " ciudades verificadas · " + full.length + " con entrega en 24 – 48 h");
+
+    if (typeof L === "undefined" || !document.getElementById("mini-map")) return;
+    try {
+      var mapa = L.map("mini-map", {
+        center: SHIP.center || [4.6, -74.1],
+        zoom: 4, zoomSnap: 0,
+        zoomControl: false, attributionControl: false,
+        dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
+        touchZoom: false, boxZoom: false, keyboard: false, tap: false,
+      });
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 12 }
+      ).addTo(mapa);
+      ciudades.forEach(function (c) {
+        L.circleMarker(c.coords, {
+          radius: c.type === "full" ? 3.4 : 2.2,
+          color: "#fff", weight: 1,
+          fillColor: c.type === "full" ? "#00a650" : c.type === "express" ? "#3483fa" : "#b9ae9d",
+          fillOpacity: 0.95, interactive: false,
+        }).addTo(mapa);
+      });
+      /* El contenedor nace oculto por la animación de entrada: Leaflet mide
+         mal y no pide teselas. Se recalcula cuando la tarjeta se ve. */
+      var remedir = function () { mapa.invalidateSize(); };
+      setTimeout(remedir, 600);
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { remedir(); setTimeout(remedir, 350); }
+        }, { threshold: 0.1 });
+        obs.observe(caja);
+      }
+      window.addEventListener("resize", remedir);
+    } catch (e) { /* sin mapa, la tarjeta sigue diciendo la cobertura */ }
+  }
+
   /* ── Imágenes que no cargan ───────────────────────────────────────────── */
   /* Un bloqueador de anuncios, una red con restricciones o una URL caducada
      pueden tumbar una foto. En vez del icono de imagen rota, se deja un
@@ -2134,8 +2569,11 @@ window.SHIPPING_CONFIG = SHIPPING_CONFIG;
     renderLinks();
     renderSchema();
     initGallery();
+    initSlideshow();
+    initManifiesto();
     initShare();
     initMap();
+    initMiniMapa();
     initMotion();
     document.documentElement.classList.add("is-ready");
   }

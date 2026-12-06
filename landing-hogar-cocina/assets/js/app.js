@@ -726,6 +726,213 @@
     }
   }
 
+  /* ── Slideshow de destacados (inspirado en Omni Slideshow) ────────────── */
+  /* A sangre completa, con parallax, autoplay con barra de progreso por
+     diapositiva, flechas y arrastre. Cada slide lleva su propio enlace. */
+  function initSlideshow() {
+    var section = $("[data-slideshow]");
+    if (!section) return;
+
+    var cfg = CFG.slideshow || {};
+    var items = (cfg.items && cfg.items.length)
+      ? cfg.items
+      : (CFG.catalog || []).filter(function (c) { return c.url && String(c.url).trim(); });
+    if (cfg.enabled === false || items.length < 2) { section.remove(); return; }
+
+    section.hidden = false;
+    var stage = $("[data-slides]", section);
+    var barra = $("[data-slide-progresos]", section);
+    var duracion = Math.max(2500, cfg.autoplayMs || 5200);
+
+    stage.innerHTML = items.map(function (it, i) {
+      var off = it.discount != null ? it.discount
+        : (it.listPrice && it.price ? Math.round((1 - it.price / it.listPrice) * 100) : 0);
+      return '<a class="slide" href="' + esc(affiliate(it.url)) + '" target="_blank" rel="nofollow sponsored noopener"' +
+        ' aria-hidden="' + (i ? "true" : "false") + '" tabindex="' + (i ? -1 : 0) + '">' +
+        '<div class="slide__media"><img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" ' +
+        (i ? 'loading="lazy" ' : "") + 'decoding="async"></div>' +
+        '<div class="slide__body">' +
+        '<div class="slide__tags">' + (it.tags || []).slice(0, 3).map(function (t) {
+          return '<span class="slide__tag">' + esc(t) + "</span>";
+        }).join("") + "</div>" +
+        '<h2 class="slide__titulo">' + esc(it.name) + "</h2>" +
+        '<p class="slide__texto">' + esc(it.description || "") + "</p>" +
+        '<div class="slide__precio"><b>' + money(it.price) + "</b>" +
+        (it.listPrice ? "<s>" + money(it.listPrice) + "</s>" : "") +
+        (off > 0 ? "<em>" + off + "% OFF</em>" : "") + "</div>" +
+        '<span class="btn btn--light" style="margin-top:6px">' + icon("cart") + "Ver esta oferta</span>" +
+        "</div></a>";
+    }).join("");
+
+    barra.innerHTML = items.map(function (it, i) {
+      return '<button class="slideshow__p" type="button" data-ir="' + i + '" aria-label="Ir a ' + esc(it.name) + '"><i></i></button>';
+    }).join("");
+
+    var slides = $$(".slide", stage);
+    var pistas = $$(".slideshow__p i", barra);
+    var actual = 0, temporizador = 0, inicio = 0, raf = 0, pausado = false;
+
+    function pintar(indice) {
+      slides.forEach(function (s, i) {
+        var activa = i === indice;
+        s.classList.toggle("is-activa", activa);
+        s.setAttribute("aria-hidden", activa ? "false" : "true");
+        s.setAttribute("tabindex", activa ? "0" : "-1");
+      });
+      $$(".slideshow__p", barra).forEach(function (p, i) {
+        p.classList.toggle("is-hecha", i < indice);
+        if (i !== indice) pistas[i].style.transform = i < indice ? "scaleX(1)" : "scaleX(0)";
+      });
+      actual = indice;
+    }
+
+    function ir(indice, manual) {
+      pintar((indice + items.length) % items.length);
+      reiniciar(manual);
+    }
+
+    function tick() {
+      if (!pausado) {
+        var t = clamp((Date.now() - inicio) / duracion, 0, 1);
+        pistas[actual].style.transform = "scaleX(" + t + ")";
+        if (t >= 1) return ir(actual + 1);
+      } else {
+        inicio = Date.now() - (parseFloat(pistas[actual].dataset.t || 0) * duracion);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function reiniciar() {
+      inicio = Date.now();
+      cancelAnimationFrame(raf);
+      if (!REDUCED && cfg.autoplay !== false) raf = requestAnimationFrame(tick);
+    }
+
+    pintar(0);
+    reiniciar();
+
+    section.addEventListener("mouseenter", function () { pausado = true; });
+    section.addEventListener("mouseleave", function () { pausado = false; inicio = Date.now() - (parseFloat(pistas[actual].style.transform.replace(/[^\d.]/g, "")) || 0) * duracion; });
+    $("[data-slide-next]", section).addEventListener("click", function () { ir(actual + 1, true); });
+    $("[data-slide-prev]", section).addEventListener("click", function () { ir(actual - 1, true); });
+    barra.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ir]");
+      if (b) ir(+b.dataset.ir, true);
+    });
+
+    /* Arrastre lateral en móvil y escritorio */
+    var x0 = null, arrastrado = false;
+    stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; arrastrado = false; });
+    stage.addEventListener("pointermove", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0;
+      if (Math.abs(dx) > 60 && !arrastrado) {
+        arrastrado = true;
+        ir(actual + (dx < 0 ? 1 : -1), true);
+      }
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      stage.addEventListener(ev, function () { x0 = null; });
+    });
+    stage.addEventListener("click", function (e) { if (arrastrado) e.preventDefault(); });
+
+    /* No gastar CPU con la sección fuera de pantalla */
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        pausado = !es[0].isIntersecting;
+      }, { threshold: 0 }).observe(section);
+    }
+  }
+
+  /* ── Manifiesto: el texto se ilumina palabra a palabra con el scroll ───── */
+  function initManifiesto() {
+    var section = $("[data-manifiesto]");
+    var scroller = $("[data-manifiesto-scroll]");
+    var host = $("[data-manifiesto-texto]");
+    var m = CFG.manifiesto || {};
+    if (!section || !host || !m.texto) { if (section) section.remove(); return; }
+
+    var acentos = (m.acentos || []).map(function (p) { return p.toLowerCase(); });
+    var palabras = String(m.texto).trim().split(/\s+/);
+    host.innerHTML = palabras.map(function (p) {
+      var limpia = p.toLowerCase().replace(/[.,;:¿?¡!"'()]/g, "");
+      return '<span class="w' + (acentos.indexOf(limpia) > -1 ? " acento" : "") + '">' + esc(p) + "</span>";
+    }).join(" ");
+    var ws = $$(".w", host);
+
+    /* Sin animación: el texto se lee entero y la sección no ocupa dos pantallas */
+    if (REDUCED) {
+      ws.forEach(function (w) { w.classList.add("on"); });
+      scroller.style.height = "auto";
+      $(".manifiesto__stage", scroller).style.minHeight = "0";
+      var pista = $(".manifiesto__pista", section);
+      if (pista) pista.remove();
+      return;
+    }
+
+    function pintar() {
+      var rect = scroller.getBoundingClientRect();
+      var stage = $(".manifiesto__stage", scroller);
+      var recorrido = scroller.offsetHeight - stage.offsetHeight;
+      var p = clamp(-rect.top / (recorrido > 0 ? recorrido : 1), 0, 1);
+      /* El texto termina de encenderse al 85% para que se lea completo */
+      var frente = (p / 0.85) * ws.length;
+      ws.forEach(function (w, i) { w.classList.toggle("on", i < frente); });
+    }
+
+    (function bucle() {
+      var r = section.getBoundingClientRect();
+      if (r.bottom > -100 && r.top < window.innerHeight + 100) pintar();
+      requestAnimationFrame(bucle);
+    })();
+  }
+
+  /* ── Mini mapa del CTA final ──────────────────────────────────────────── */
+  function initMiniMapa() {
+    var caja = $("[data-minimapa]");
+    if (!caja) return;
+    var ciudades = SHIP.cities || [];
+    var full = ciudades.filter(function (c) { return c.type === "full"; });
+
+    setText("[data-minimapa-titulo]", "Envío a todo " + (SHIP.country || "el país"));
+    setText("[data-minimapa-detalle]",
+      ciudades.length + " ciudades verificadas · " + full.length + " con entrega en 24 – 48 h");
+
+    if (typeof L === "undefined" || !document.getElementById("mini-map")) return;
+    try {
+      var mapa = L.map("mini-map", {
+        center: SHIP.center || [4.6, -74.1],
+        zoom: 4, zoomSnap: 0,
+        zoomControl: false, attributionControl: false,
+        dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
+        touchZoom: false, boxZoom: false, keyboard: false, tap: false,
+      });
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 12 }
+      ).addTo(mapa);
+      ciudades.forEach(function (c) {
+        L.circleMarker(c.coords, {
+          radius: c.type === "full" ? 3.4 : 2.2,
+          color: "#fff", weight: 1,
+          fillColor: c.type === "full" ? "#00a650" : c.type === "express" ? "#3483fa" : "#b9ae9d",
+          fillOpacity: 0.95, interactive: false,
+        }).addTo(mapa);
+      });
+      /* El contenedor nace oculto por la animación de entrada: Leaflet mide
+         mal y no pide teselas. Se recalcula cuando la tarjeta se ve. */
+      var remedir = function () { mapa.invalidateSize(); };
+      setTimeout(remedir, 600);
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { remedir(); setTimeout(remedir, 350); }
+        }, { threshold: 0.1 });
+        obs.observe(caja);
+      }
+      window.addEventListener("resize", remedir);
+    } catch (e) { /* sin mapa, la tarjeta sigue diciendo la cobertura */ }
+  }
+
   /* ── Imágenes que no cargan ───────────────────────────────────────────── */
   /* Un bloqueador de anuncios, una red con restricciones o una URL caducada
      pueden tumbar una foto. En vez del icono de imagen rota, se deja un
@@ -756,8 +963,11 @@
     renderLinks();
     renderSchema();
     initGallery();
+    initSlideshow();
+    initManifiesto();
     initShare();
     initMap();
+    initMiniMapa();
     initMotion();
     document.documentElement.classList.add("is-ready");
   }

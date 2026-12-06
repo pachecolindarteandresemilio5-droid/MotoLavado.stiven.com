@@ -113,6 +113,31 @@ const PRODUCT_CONFIG = {
       image: "assets/img/gallery-06.jpg" },
   ],
 
+  /* ── SLIDESHOW DE DESTACADOS ────────────────────────────────────────────── */
+  /* Carrusel a pantalla completa con autoplay, barra de progreso por
+     diapositiva, flechas y arrastre.
+     Si `items` está vacío usa los productos del catálogo que tengan su propio
+     enlace de afiliado (el campo `url`), que son los que más conviene destacar.
+     Pon `enabled: false` para quitar la sección. */
+  slideshow: {
+    enabled: true,
+    autoplay: true,
+    autoplayMs: 5200,   // milisegundos por diapositiva
+    items: [],          // vacío = los del catálogo con enlace propio
+  },
+
+  /* ── MANIFIESTO (texto que se ilumina al hacer scroll) ──────────────────── */
+  /* Las palabras de `acentos` salen en color cuando se encienden.
+     Déjalo en texto: "" y la sección desaparece. */
+  manifiesto: {
+    texto:
+      "No vendemos ollas. Revisamos cientos de publicaciones de Mercado Libre, " +
+      "descartamos las que no tienen tienda oficial ni ventas que las respalden, " +
+      "y te dejamos el enlace de la que sí. Compras en Mercado Libre, al mismo " +
+      "precio, con la misma garantía. Nuestro trabajo es que no pierdas la tarde eligiendo.",
+    acentos: ["tienda", "oficial", "mismo", "precio", "misma", "garantía"],
+  },
+
   /* ── AMBIENTE (opcional) ────────────────────────────────────────────────── */
   /* Imágenes de ambiente de cocina para dar acabado visual a la página.
      NO son fotos del producto. Deja el array vacío y la sección desaparece.
